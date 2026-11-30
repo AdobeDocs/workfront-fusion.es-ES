@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 628fb65a2bd3aa7ed434cde26a55077d176f67f6
+source-git-commit: e132d1a8d365295c887520dfd1243773dcf61263
 workflow-type: tm+mt
-source-wordcount: '1334'
+source-wordcount: '1397'
 ht-degree: 5%
 ---
 # Ver el panel de información de una organización
@@ -71,6 +71,10 @@ Esta tabla enumera todas las ejecuciones de escenarios de advertencia o fallidas
 Este gráfico le permite ver el número de operaciones utilizadas en su organización. Puede seleccionar equipos o escenarios específicos y ver las operaciones de la última semana, mes o año.
 * **Escenarios principales por operaciones**
 Este gráfico le permite ver qué escenarios están utilizando la mayoría de las operaciones. Puede seleccionar equipos específicos o ver los datos del último día, semana o mes.
+* **Operaciones por conector**
+Este gráfico circular muestra qué conectores ejecutan la mayoría de las operaciones de la organización durante el período seleccionado. Los ocho conectores principales se enumeran individualmente y el resto se agrupan como **Otros**.
+
+  Para ver los detalles de un conector, pase el ratón sobre su sección del gráfico. Una ventana muestra el nombre del conector, el número de operaciones y su cuota del total de operaciones.
 
 <!--
 
