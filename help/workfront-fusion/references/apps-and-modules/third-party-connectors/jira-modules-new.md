@@ -14,9 +14,9 @@ feature_v2:
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 818b14eb26bab6d81f95daf1c8c7ee831402c879
+source-git-commit: d0ff8957e8fa6f1871debc7da17255f206918251
 workflow-type: tm+mt
-source-wordcount: '2675'
+source-wordcount: '2703'
 ht-degree: 33%
 ---
 # Módulos de Jira
@@ -187,6 +187,7 @@ La creación de una conexión básica con Jira varía en función de si va a cre
 >[!IMPORTANT]
 >
 > Para crear una conexión básica a Jira Cloud, debe tener un token de API de Jira.
+>El token de Jira **debe** tener al menos el ámbito `read:jira-user` para crear una conexión.
 >Para obtener instrucciones sobre cómo adquirir un token de API de Jira, consulte [Administrar tokens de API para su cuenta de Atlassian](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account) en la documentación de Atlassian.
 
 
@@ -303,6 +304,11 @@ Si este archivo no existe, debe crearlo.
 
 Utilice esta opción para una cuenta de servicio Jira que se autentique con un token de API. En el campo **Tipo de conexión**, seleccione **Token de API de cuenta de servicio**.
 
+>[!IMPORTANT]
+>
+>El token de Jira **debe** tener al menos el ámbito `read:jira-user` para crear una conexión.
+
+
 1. En cualquier módulo Jira, haga clic en **Agregar** junto al campo **Conexión**.
 1. En el campo **Tipo de conexión**, seleccione **Token de API de cuenta de servicio**.
 1. Escriba un **nombre de conexión**.
@@ -376,7 +382,7 @@ Este módulo de activación inicia un escenario cuando se añade, actualiza o el
 
 * [Añadir problema al sprint](#add-issue-to-sprint)
 * [Crear un registro](#create-a-record)
-* [Llamada de API personalizada](#custom-api-call)
+* [Llamada API personalizada](#custom-api-call)
 * [Eliminación de un registro](#delete-a-record)
 * [Descargar un archivo adjunto](#download-an-attachment)
 * [Leer un registro](#read-a-record)
@@ -440,7 +446,7 @@ Este módulo de acción crea un nuevo registro en Jira.
  </tbody> 
 </table>
 
-#### Llamada de API personalizada
+#### Llamada API personalizada
 
 Este módulo de acción le permite realizar una llamada autenticada personalizada a la API de Jira.
 
@@ -458,7 +464,7 @@ Este módulo de acción le permite realizar una llamada autenticada personalizad
   </tr> 
   <tr> 
    <td role="rowheader">Método</td> 
-   td&gt; <p>Seleccione el método de petición HTTP que necesita para configurar la llamada de la API. Para obtener más información, consulte <a href="/help/workfront-fusion/references/modules/http-request-methods.md" class="MCXref xref" data-mc-variable-override="">Métodos de petición HTTP</a>.</p> </td> 
+   td&gt; <p>Seleccione el método de petición HTTP que necesita para configurar la llamada API. Para obtener más información, consulte <a href="/help/workfront-fusion/references/modules/http-request-methods.md" class="MCXref xref" data-mc-variable-override="">Métodos de petición HTTP</a>.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Encabezados</td> 
@@ -466,11 +472,11 @@ Este módulo de acción le permite realizar una llamada autenticada personalizad
   </tr> 
   <tr> 
    <td role="rowheader">Cadena de consulta</td> 
-   <td> <p>Añada la consulta para la llamada de API en forma de objeto JSON estándar.</p> <p>Por ejemplo: <code>{"name":"something-urgent"}</code></p> </td> 
+   <td> <p>Añada la consulta para la llamada API en forma de objeto JSON estándar.</p> <p>Por ejemplo: <code>{"name":"something-urgent"}</code></p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Cuerpo</td> 
-   <td> <p>Añada el contenido del cuerpo para la llamada de API en forma de objeto JSON estándar.</p> <p>Nota:  <p>Cuando utilice afirmaciones condicionales como <code>if</code> en su JSON, coloque las comillas fuera de la afirmación condicional.</p> 
+   <td> <p>Añada el contenido del cuerpo para la llamada API en forma de objeto JSON estándar.</p> <p>Nota:  <p>Cuando utilice afirmaciones condicionales como <code>if</code> en su JSON, coloque las comillas fuera de la afirmación condicional.</p> 
      <img src="/help/workfront-fusion/references/apps-and-modules/assets/quotes-in-json-350x120.png">  </td> 
   </tr> 
  </tbody> 
