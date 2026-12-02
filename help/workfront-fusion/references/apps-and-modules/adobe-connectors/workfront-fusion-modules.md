@@ -9,10 +9,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 06b6c3b3a37d2b66eae61951ffc0aaf558d1b180
+source-git-commit: 402f620bfda24f5fbda4d53a4e00e9d3cc3d2d70
 workflow-type: tm+mt
-source-wordcount: '1806'
-ht-degree: 20%
+source-wordcount: '1843'
+ht-degree: 19%
 ---
 # Módulos de Workfront Fusion
 
@@ -62,7 +62,7 @@ Para obtener más información sobre el contenido de esta tabla, consulte [Requi
     <tbody> 
      <tr> 
       <td role="rowheader">[!UICONTROL Connection type]</td> 
-      <td>Seleccione el tipo de conexión que desea crear.</td> 
+      <td>Select es el tipo de conexión que desea crear.</td> 
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Connection name]</td> 
@@ -82,7 +82,7 @@ Para obtener más información sobre el contenido de esta tabla, consulte [Requi
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Region]</td> 
-      <td>Seleccione la región Fusión para esta conexión.</td> 
+      <td>Select la región de Fusion para esta conexión.</td> 
      </tr> 
     </tbody> 
    </table>
@@ -120,11 +120,11 @@ Este módulo de déclencheur inicia un escenario cuando se crean, actualizan o a
   </tr> 
   <tr> 
    <td role="rowheader">Ver</td> 
-   <td>Seleccione el tipo de cambio que desea que observe el módulo.</td> 
+   <td><p>Select especifica el tipo de cambio que desea que observe el módulo:</p><ul><li><b>Solo registros nuevos</b>: Inicie el escenario cuando se cree un registro.</li><li><b>Solo registros actualizados</b>: Inicie el escenario cuando se actualice un registro existente.</li><li><b>Registros nuevos y actualizados</b>: Inicie el escenario cuando se cree o actualice un registro.</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader">Tipo de registro</td> 
-   <td>Seleccione el tipo de registro que desea ver: <b>Escenario</b> o <b>Ejecución</b>.</td> 
+   <td>Select especifica el tipo de registro que desea ver: <b>Escenario</b> o <b>Ejecución</b>.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID de escenario</td> 
@@ -168,7 +168,7 @@ Este módulo realiza una copia del registro especificado.
   </tr> 
   <tr> 
    <td role="rowheader">Tipo de registro</td> 
-   <td> Seleccione el tipo de registro que desea clonar. </td> 
+   <td> Select es el tipo de registro que desea clonar. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID de escenario/ID de vínculo/ID de estructura de datos</td> 
@@ -245,11 +245,11 @@ Este módulo devuelve una lista paginada de registros utilizando la paginación 
   </tr> 
   <tr> 
    <td role="rowheader">Tipo de registro</td> 
-   <td>Seleccione el tipo de registro del que desea obtener una lista.</td> 
+   <td>Select especifica el tipo de registro del que desea obtener una lista.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Campos</td> 
-   <td>Seleccione los campos que desee incluir en los resultados.</td> 
+   <td>Select cualquier campo que desee incluir en los resultados.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Propiedad</td> 
@@ -265,11 +265,11 @@ Este módulo devuelve una lista paginada de registros utilizando la paginación 
   </tr> 
   <tr> 
    <td role="rowheader">Ordenar por</td> 
-   <td>Seleccione el campo por el que desea ordenar los resultados.</td> 
+   <td>Select el campo por el que desea ordenar los resultados.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Dirección</td> 
-   <td>Seleccione si desea ordenar los resultados en orden ascendente o descendente.</td> 
+   <td>Select indica si desea ordenar los resultados en orden ascendente o descendente.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -343,7 +343,7 @@ Este módulo exporta los registros de actividad.
   </tr> 
   <tr> 
    <td role="rowheader">Tipo de archivo</td> 
-   <td>Seleccione el formato de archivo en el que desea exportar los registros.</td> 
+   <td>Select utiliza el formato de archivo en el que desea exportar los registros.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Propiedad</td> 
@@ -359,11 +359,11 @@ Este módulo exporta los registros de actividad.
   </tr> 
   <tr> 
    <td role="rowheader">Ordenar por</td> 
-   <td>Seleccione el campo por el que desea ordenar los resultados.</td> 
+   <td>Select el campo por el que desea ordenar los resultados.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Dirección</td> 
-   <td>Seleccione si desea ordenar los resultados en orden ascendente o descendente.</td> 
+   <td>Select indica si desea ordenar los resultados en orden ascendente o descendente.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -425,7 +425,7 @@ Este módulo obtiene las dependencias del registro.
    <td> <p>Para obtener instrucciones sobre cómo conectar Workfront Fusion a Workfront Fusion, consulte <a href="#connect-workfront-fusion-to-workfront-fusion" class="MCXref xref">Conectar Workfront Fusion a Workfront Fusion</a> en este artículo.</p> </td> 
   <tr> 
    <td role="rowheader">Tipo de registro</td> 
-   <td> Seleccione el tipo de registro para el que desea recuperar las dependencias. </td> 
+   <td> Select es el tipo de registro para el que desea recuperar dependencias. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID de escenario/ID de vínculo</td> 
@@ -449,11 +449,11 @@ Este módulo identifica lo que depende de un recurso determinado. Utilice este m
   </tr> 
   <tr> 
    <td role="rowheader">Tipo de registro</td> 
-   <td>Seleccione el tipo de registro en el que desea buscar dependientes.</td> 
+   <td>Select el tipo de registro en el que desea buscar dependientes.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Tipo</td> 
-   <td>Seleccione el tipo de dependientes que desea comprobar.</td> 
+   <td>Select el tipo de dependientes que desea comprobar.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Identidad</td> 
@@ -492,11 +492,11 @@ Este módulo devuelve una lista paginada de escenarios que hacen referencia a la
   </tr> 
   <tr> 
    <td role="rowheader">Ordenar por</td> 
-   <td>Seleccione el campo por el que desea ordenar los resultados.</td> 
+   <td>Select el campo por el que desea ordenar los resultados.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Dirección</td> 
-   <td>Seleccione si desea ordenar los resultados en orden ascendente o descendente.</td> 
+   <td>Select indica si desea ordenar los resultados en orden ascendente o descendente.</td> 
   </tr> 
  </tbody> 
 </table>
