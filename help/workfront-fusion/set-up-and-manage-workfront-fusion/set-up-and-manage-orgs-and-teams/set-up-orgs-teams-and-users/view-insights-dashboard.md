@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: e132d1a8d365295c887520dfd1243773dcf61263
+source-git-commit: ddba13c9b0e8ad8eafd2bb4a44efcbd741f99a00
 workflow-type: tm+mt
-source-wordcount: '1397'
-ht-degree: 5%
+source-wordcount: '1505'
+ht-degree: 4%
 ---
 # Ver el panel de información de una organización
 
@@ -69,12 +69,18 @@ En el panel de Fusion Insights, puede ver las siguientes métricas.
 Esta tabla enumera todas las ejecuciones de escenarios de advertencia o fallidas de su organización, para que pueda encontrar y solucionar problemas de ejecuciones sin salir del panel.
 * **Operaciones de organización**
 Este gráfico le permite ver el número de operaciones utilizadas en su organización. Puede seleccionar equipos o escenarios específicos y ver las operaciones de la última semana, mes o año.
-* **Escenarios principales por operaciones**
-Este gráfico le permite ver qué escenarios están utilizando la mayoría de las operaciones. Puede seleccionar equipos específicos o ver los datos del último día, semana o mes.
 * **Operaciones por conector**
-Este gráfico circular muestra qué conectores ejecutan la mayoría de las operaciones de la organización durante el período seleccionado. Los ocho conectores principales se enumeran individualmente y el resto se agrupan como **Otros**.
+Este gráfico circular muestra qué conectores ejecutan la mayoría de las operaciones de la organización en la última semana, mes o año. Los ocho conectores principales se enumeran individualmente y el resto se agrupan como **Otros**.
 
   Para ver los detalles de un conector, pase el ratón sobre su sección del gráfico. Una ventana muestra el nombre del conector, el número de operaciones y su cuota del total de operaciones.
+* **Operaciones por equipo**
+Esta lista de clasificación muestra los equipos que ejecutaron la mayor cantidad de operaciones en la última semana, mes o año, con la participación de cada equipo en el total. Para filtrar los demás widgets por equipo, haga clic en el equipo.
+* **Escenarios principales por operaciones**
+Este gráfico le permite ver qué escenarios están utilizando la mayoría de las operaciones. Puede seleccionar equipos específicos o ver los datos del último día, semana o mes.
+
+>[!NOTE]
+>
+>El periodo de tiempo seleccionado en la parte superior de las secciones Operaciones se aplica a todas las métricas de esa sección.
 
 <!--
 
@@ -99,6 +105,10 @@ Este gráfico circular muestra qué conectores ejecutan la mayoría de las opera
 
 ## Ver el panel de información de Fusion
 
+Puede abrir el panel de información de Fusion Insights desde la navegación izquierda para ver las métricas de ejecución de toda la organización o abrirlo desde un escenario para ver el widget de **[!UICONTROL Operaciones de organización]** que ya se ha filtrado a ese escenario y a su equipo.
+
+### Ver el panel de información de Fusion para toda la organización
+
 1. En Fusion, haga clic en **Información** en el panel de navegación izquierdo.
 
    Se abrirá el panel.
@@ -112,6 +122,24 @@ Este gráfico circular muestra qué conectores ejecutan la mayoría de las opera
 1. Para cambiar el intervalo de tiempo del panel, haga clic en el campo Intervalo de tiempo en la esquina superior derecha del panel y, a continuación, seleccione un nuevo lapso de tiempo. El lapso de tiempo más largo disponible es de 24 horas, y el más corto es de 15 minutos.
 1. Para actualizar los gráficos, haga clic en el icono Actualizar situado cerca de la esquina superior derecha del panel.
 1. Para ver un grupo de trabajo diferente, haga clic en el campo Grupo situado cerca de la esquina superior izquierda del panel y, a continuación, seleccione el grupo que desee ver.
+
+### Abra el panel de información de un escenario
+
+Puede abrir el panel de información con el widget **[!UICONTROL Operaciones de organización]** filtrado para un escenario y equipo específicos.
+
+Para ir a la página de perspectivas desde un escenario:
+
+1. Abra la página de detalles del escenario:
+
+   1. Haga clic en la pestaña **[!UICONTROL Escenario]** en el panel izquierdo y, a continuación, haga clic en un escenario sobre el que desea obtener detalles.
+
+      O
+
+      Si está trabajando en el escenario en el editor de escenarios, haga clic en la flecha izquierda ![Salir de la flecha de edición](assets/exit-editing-arrow.png) cerca de la esquina superior izquierda de la ventana.
+1. Haga clic en la ficha **Informes** cerca de la parte superior de la página.
+
+   El widget **[!UICONTROL Operaciones de organización]** se abre filtrado a ese escenario y equipo, y la página se desplaza al widget.
+   Si ha eliminado el widget de la página, aparecerá en su lugar una advertencia con el botón **[!UICONTROL Agregar widget]**.
 
 ## Personalización del panel de información
 
@@ -164,24 +192,6 @@ En los widgets **[!UICONTROL Operaciones de organización]** y **[!UICONTROL Esc
 >[!NOTE]
 >
 >El filtro de escenario del registro de ejecuciones no coincide con el ID.
-
-## Abra el panel de información de un escenario
-
-Puede abrir el panel de información con el widget **[!UICONTROL Operaciones de organización]** filtrado para un escenario y equipo específicos.
-
-Para ir a la página de perspectivas desde un escenario:
-
-1. Abra la página de detalles del escenario:
-
-   1. Haga clic en la pestaña **[!UICONTROL Escenario]** en el panel izquierdo y, a continuación, haga clic en un escenario sobre el que desea obtener detalles.
-
-      O
-
-      Si está trabajando en el escenario en el editor de escenarios, haga clic en la flecha izquierda ![Salir de la flecha de edición](assets/exit-editing-arrow.png) cerca de la esquina superior izquierda de la ventana.
-      1. Haga clic en la ficha **Informes** cerca de la parte superior de la página.
-
-* El widget **[!UICONTROL Operaciones de organización]** se abre filtrado a ese escenario y equipo, y la página se desplaza al widget.
-* Si ha eliminado el widget de la página, aparecerá en su lugar una advertencia con el botón **[!UICONTROL Agregar widget]**.
 
 ## Usar modo oscuro
 
