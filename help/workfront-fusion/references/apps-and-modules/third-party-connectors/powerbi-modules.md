@@ -16,10 +16,10 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e1f947788b59c7bc668bb5f751b8726ed2fd3177
 workflow-type: tm+mt
-source-wordcount: '2614'
-ht-degree: 94%
+source-wordcount: '3277'
+ht-degree: 76%
 ---
 # Módulos de [!DNL Power BI]
 
@@ -90,6 +90,122 @@ El conector Power BI de Microsoft utiliza lo siguiente:
   </tr>
  </tbody> 
  </table>
+
+## Conexión de [!DNL Power BI] a Workfront Fusion {#connect-power-bi-to-workfront-fusion}
+
+* [Conexión de Power BI a Workfront Fusion con una cuenta personal](#connect-power-bi-to-workfront-fusion-using-a-personal-account)
+* [Conexión de Power BI a Workfront Fusion mediante una entidad de servicio](#connect-power-bi-to-workfront-fusion-using-a-service-principal)
+
+### Conexión de Power BI a Workfront Fusion con una cuenta personal
+
+Para obtener instrucciones sobre cómo conectar su cuenta de [!DNL Power BI] a Workfront Fusion con una cuenta personal, consulte [Crear una conexión a Adobe Workfront Fusion: instrucciones básicas](/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md).
+
+### Conexión de Power BI a Workfront Fusion mediante una entidad de servicio
+
+Puede crear una conexión que utilice una entidad de seguridad de servicio (una conexión API de aplicación) en lugar de una cuenta personal. Esto resulta útil cuando desea que la conexión se ejecute como una identidad de aplicación o servicio en lugar de como una persona específica. Esto puede resultar útil para que la integración no se interrumpa si, por ejemplo, esa persona abandona la empresa o cambia su contraseña.
+
++++ Amplíe para ver las instrucciones para conectar Power BI a Adobe Workfront Fusion mediante una entidad de seguridad de servicio.
+
+>[!IMPORTANT]
+>
+>Este tipo de conexión está disponible para todos los módulos de [!DNL Power BI] excepto los módulos de la categoría [Aplicaciones](#apps). Los módulos de aplicaciones no admiten la autenticación de entidad de seguridad de servicio. Para utilizarlos, cree una conexión con una cuenta personal.
+
+* [Requisitos previos para conectar Power BI a Workfront Fusion mediante una entidad de servicio](#prerequisites-to-connecting-power-bi-to-workfront-fusion-using-a-service-principal)
+* [Creación del registro de la aplicación en Microsoft Entra ID](#create-the-app-registration-in-microsoft-entra-id-service-principal)
+* [Crear un secreto de cliente](#create-a-client-secret-service-principal)
+* [Recopilar los detalles de la conexión](#collect-your-connection-details-service-principal)
+* [Conceder acceso principal al servicio a Power BI](#give-the-service-principal-access-to-power-bi)
+* [Creación de la conexión](#create-the-connection-service-principal)
+
+#### Requisitos previos para conectar Power BI a Workfront Fusion mediante una entidad de servicio
+
+Para crear esta conexión, necesita lo siguiente:
+
+* **Administrador global** o **Administrador de aplicaciones** tienen acceso a la Microsoft Entra ID para registrar la aplicación. Si no tiene este acceso, pida a alguien de su equipo de TI o de identidad que complete ese paso por usted.
+* Acceso de administrador a Power BI para dar al servicio acceso principal al contenido de Power BI. A menudo se trata de una persona diferente a la persona que administra el Microsoft Entra ID.
+
+#### Cree el registro de la aplicación en Microsoft Entra ID (entidad de servicio) {#create-the-app-registration-in-microsoft-entra-id-service-principal}
+
+1. Inicie sesión en el centro de administración de [!DNL Microsoft Entra].
+1. Vaya a **[!UICONTROL Registros de aplicaciones]** > **[!UICONTROL Nuevo registro]**.
+1. Asigne a la aplicación un nombre claro y reconocible. Por ejemplo, `Workfront Fusion Power BI Integration`.
+1. Deje **[!UICONTROL URI de redireccionamiento]** en blanco. Esta conexión no implica que nadie inicie sesión a través de un explorador.
+1. Select **[!UICONTROL Registro]**.
+1. Continuar a [Crear un secreto de cliente](#create-a-client-secret-service-principal).
+
+#### Crear un secreto de cliente {#create-a-client-secret-service-principal}
+
+1. En el registro de la nueva aplicación, ve a **[!UICONTROL Certificados y secretos]**.
+1. Select **[!UICONTROL Nuevo secreto de cliente]**, agregue una descripción y elija un período de caducidad.
+1. Select **[!UICONTROL Add]**.
+1. Copie el **[!UICONTROL Valor]** del secreto inmediatamente. Se muestra solo una vez. Si se aleja antes de copiarlo, debe crear uno nuevo.
+1. Continúe a [Recopilar sus detalles de conexión](#collect-your-connection-details-service-principal).
+
+#### Recopilar los detalles de conexión (entidad de seguridad de servicio) {#collect-your-connection-details-service-principal}
+
+1. En la página **[!UICONTROL Información general]** del registro de la aplicación, tenga en cuenta los siguientes valores. Estos se introducen al crear la conexión en el módulo.
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Tenant ID]</td>
+      <td>En la página Información general, con la etiqueta <b>Directorio (inquilino) ID</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client ID]</td>
+      <td>En la página Información general, <b>ID de aplicación (cliente)</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client Secret]</td>
+      <td>El valor que copió en <a href="#create-a-client-secret-service-principal" class="MCXref xref">Crear un secreto de cliente</a>.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Continuar a [Dar acceso al servicio principal a Power BI](#give-the-service-principal-access-to-power-bi).
+
+#### Conceder acceso principal al servicio a Power BI
+
+Al registrar la aplicación en Microsoft Entra ID, solo se crea su identidad. Todavía no da a la aplicación acceso a los datos de [!DNL Power BI]. Usted concede ese acceso en [!DNL Power BI].
+
+Para obtener instrucciones, consulte la documentación de Power BI.
+
+#### Creación de la conexión {#create-the-connection-service-principal}
+
+1. En un módulo de [!DNL Power BI], haga clic en **[!UICONTROL Agregar]** junto al campo [!UICONTROL Conexión] para abrir el cuadro **[!UICONTROL Crear una conexión]**.
+1. En el campo [!UICONTROL Tipo de conexión], seleccione **[!UICONTROL Microsoft Power BI (API de aplicación)]**.
+1. Rellene los campos siguientes:
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Connection name]</td>
+      <td>Introduzca un nombre para la conexión que está creando.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Tenant ID]</td>
+      <td>Escriba el <b>ID de directorio (inquilino)</b> desde la página Información general del registro de la aplicación.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client ID]</td>
+      <td>Escriba la <b>ID de aplicación (cliente)</b> desde la página Información general del registro de la aplicación.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client Secret]</td>
+      <td>Escriba el valor del secreto de cliente que copió en <a href="#create-a-client-secret-service-principal" class="MCXref xref">Crear un secreto de cliente</a>.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Haga clic en **[!UICONTROL Continuar]** para guardar la conexión y volver al módulo.
+
+   Si todo está configurado correctamente, la conexión se valida correctamente.
+
++++
 
 ## Módulos de [!DNL Power BI] y sus campos
 
@@ -421,7 +537,7 @@ Este módulo de acción añade o elimina filas de una tabla de conjunto de datos
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Enter a table]</td>
-      <td>Seleccione o asigne la opción para seleccionar el conjunto de datos que contiene la tabla que desea ajustar.</td>
+      <td>Select o asigne la opción para seleccionar el conjunto de datos que contiene la tabla que desea ajustar.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Dataset ID]</td>
@@ -800,6 +916,10 @@ Este módulo de acción actualiza un conjunto de datos especificado.
 
 ### Aplicaciones
 
+>[!NOTE]
+>
+>Los módulos de aplicaciones no admiten el tipo de conexión principal de servicio. Para obtener más información, consulte [Conectar Power BI a Workfront Fusion con una entidad de seguridad de servicio](#connect-power-bi-to-workfront-fusion-using-a-service-principal).
+
 * [Obtener una aplicación](#get-an-app)
 * [Obtener el tablero de una aplicación](#get-an-apps-dashboard)
 * [Obtener el informe de una aplicación](#get-an-apps-report)
@@ -977,9 +1097,9 @@ Este módulo de activador inicia un escenario cuando se actualiza una aplicació
 
 ### Otros
 
-#### [!UICONTROL Realización de una llamada de API]
+#### [!UICONTROL Realización de una llamada API]
 
-Este módulo de acción realiza una llamada de API a la API de [!DNL Power BI].
+Este módulo de acción realiza una llamada API a la API de [!DNL Power BI].
 
 <table style="table-layout:auto"> 
   <col/>
@@ -1021,7 +1141,7 @@ Este módulo de acción realiza una llamada de API a la API de [!DNL Power BI].
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Body]</td>
-   <td> <p>Añada el contenido del cuerpo para la llamada de API en forma de objeto JSON estándar.</p> <p>Nota:  <p>Cuando utilice afirmaciones condicionales como <code>if</code> en su JSON, coloque las comillas fuera de la afirmación condicional.</p> 
+   <td> <p>Añada el contenido del cuerpo para la llamada API en forma de objeto JSON estándar.</p> <p>Nota:  <p>Cuando utilice afirmaciones condicionales como <code>if</code> en su JSON, coloque las comillas fuera de la afirmación condicional.</p> 
      <div class="example" data-mc-autonum="<b>Example: </b>"> 
       <p> <img src="/help/workfront-fusion/references/apps-and-modules/assets/quotes-in-json-350x120.png" style="width: 350;height: 120;"> </p> 
      </div> </p> </td>     </tr>

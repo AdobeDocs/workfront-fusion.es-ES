@@ -1,13 +1,15 @@
 ---
 name: fusion-doc-request
 description: Gestionar una solicitud de documentación de Fusion desde #fusion-documentation Slack template - update the relevant Fusion docs article(s) in this repo, then create a matching task in the Product Documentation Workfront project with the feature description and a formatted release note filled in on the custom form. Use when the user shares a Slack documentation-request thread/message for a Fusion feature, or says something like "please update and create a task" for one.
-source-git-commit: 17a2d521197e676e41b4b899f7be142430a18c2f
+source-git-commit: e1f947788b59c7bc668bb5f751b8726ed2fd3177
 workflow-type: tm+mt
-source-wordcount: '1704'
+source-wordcount: '1927'
 ht-degree: 0%
 ---
 
 # Solicitud de documentación de Fusion
+
+Se trata de un comando (`.claude/commands/fusion-doc-request.md`), no de una habilidad. Cuando el usuario señala a él, lea este archivo y sígalo directamente.
 
 Administra el patrón recurrente &quot;Nueva solicitud de documentación de {person}&quot; publicado en el canal de Slack `#fusion-documentation`: lea la solicitud, actualice los documentos y, a continuación, cree una tarea de seguimiento en el mismo formulario personalizado de Workfront utilizado para cada solicitud anterior de este tipo.
 
@@ -31,6 +33,8 @@ La plantilla de solicitud tiene estos campos: extraer cada uno:
 
 Si la solicitud se vincula a una página wiki de Confluence con la especificación completa, búsquela (`get_wiki_content`) antes de escribir la documentación. No confíe solo en el resumen de Slack para obtener detalles técnicos (nombres de campos exactos, pasos, etiquetas de interfaz de usuario): extraiga estos de la especificación de wiki cuando esté vinculado.
 
+Si en la solicitud se indica que la función funciona del mismo modo que otras funciones existentes (por ejemplo, &quot;igual que la conexión de la API de aplicación para Azure DevOps y SharePoint&quot;), lea los artículos del mismo nivel en la rama y modele la nueva documentación. No vaya a la wiki para esto; el conector de la wiki puede no estar disponible (401).
+
 Si la solicitud, en su lugar, se vincula a una fuente secundaria que no es de confluencia (por ejemplo, una publicación de la comunidad de Experience League, un artículo de asistencia técnica o un resumen generado por IA), en lugar de una especificación autoritativa, puede utilizarla para completar los detalles técnicos que falta en el texto de Slack, pero puede tratarla como de menor confianza que la propia solicitud de Slack. Cuando entre en conflicto con el texto de Slack o lo agregue (un nombre diferente para el mismo botón o campo, un detalle no mencionado en Slack), no elija uno sin avisar: escriba el documento utilizando la redacción de la solicitud de Slack como fuente principal y marque la discrepancia en línea con un comentario de HTML (por ejemplo, `<!-- BECKY CHECK ME: Slack calls this "Activate," but the linked community post calls it "Reactivate" - confirm against the live UI. -->`) según las directrices del paso 3.
 
 ## Paso 2: Crear una rama para la solicitud
@@ -41,9 +45,9 @@ Si el usuario ya ha creado y asignado un nombre a la rama, utilícela en lugar d
 
 Asigne un nombre a la rama `becky-{short-kebab-case-description}`, derivada del **Título de característica**; la primera palabra debe ser `becky`, que coincida con la convención de ramas existente de este repositorio (por ejemplo, `becky-webhook-update`, `becky-storage-beta-sos`). Sea breve: unas pocas palabras, no el título completo textualmente.
 
-Si el árbol de trabajo no está limpio (cambios no confirmados del trabajo no relacionado), detenga e informe al usuario en lugar de ramificarlo.
+Si el árbol de trabajo no está limpio (cambios no confirmados del trabajo no relacionado), detenga e informe al usuario en lugar de ramificarlo. En Windows, las diferencias de fin de línea pueden hacer que casi todos los archivos aparezcan modificados en `git status`. Compruebe si hay cambios reales con `git diff --ignore-cr-at-eol --stat` antes de decidir que el árbol no está limpio y no trate el ruido de fin de línea como un trabajo no relacionado.
 
-Esta aptitud crea y se compromete con la rama, pero no la inserta ni abre una solicitud de extracción: déjela al usuario a menos que se lo pida por separado.
+Esta aptitud nunca confirma, inserta ni abre una solicitud de extracción. El usuario revisa los cambios y hace todo eso ellos mismos.
 
 ## Paso 3: Actualizar la documentación
 
@@ -55,7 +59,9 @@ Encuentre los artículos existentes relevantes en este repositorio (grep para no
   - El archivo de navegación principal para el área de producto (p. ej. `help/workfront-fusion/TOC.md`): esto es lo que realmente impulsa el árbol de navegación publicado.
   - Cualquier subíndice o página de aterrizaje de contenido que también vincule a artículos de este tipo (por ejemplo, `apps-and-modules-toc.md` para una nueva página de módulos de conector).
     Compruebe ambos explícitamente y confirme que la nueva entrada se encuentra en la misma lista, en el mismo nivel de anidación, como los artículos hermanos más cercanos en cada archivo; no suponga que agregarla a una cubre a la otra.
-* Deje los cambios de documento sin confirmar en la rama. No ejecute `git commit` (o `git add`) como parte de esta aptitud; el usuario se compromete cuando esté listo, después de revisar los cambios. Confirme solo si el usuario le pide explícitamente que lo haga.
+* Deje los cambios de documento sin confirmar en la rama. Nunca ejecute `git commit` o `git add`, aunque se le pida a la mitad de la tarea que &quot;finalice&quot;: el usuario se compromete después de revisar los cambios.
+* Los artículos existentes en este repositorio utilizan finales de línea CRLF. Al editar uno, conserve CRLF. La herramienta `Edit` puede no coincidir con el texto multilínea de los archivos CRLF, por lo que debe realizar el cambio con un script (por ejemplo, Python, leer y escribir bytes y convertir `\n` a `\r\n`) y confirmar posteriormente con `git diff --ignore-cr-at-eol --stat` que solo han cambiado las líneas deseadas.
+* Si el usuario comparte una captura de pantalla de la interfaz de usuario, como un cuadro de diálogo de conexión, utilícelo para confirmar etiquetas y campos exactos y para resolver los indicadores `BECKY CHECK ME` abiertos. Es material de referencia solamente y no entra en el artículo.
 
 ## Paso 4: Crear la tarea de Workfront
 
@@ -92,6 +98,8 @@ El campo `description` tiene un límite estricto de 4000 caracteres. Si el texto
 1. Cree primero la tarea con un breve `description` en su lugar: Título de función, Fecha de lanzamiento prevista, Necesita anuncio, un resumen en una línea de la solicitud, una nota que indique que el texto completo de la solicitud se publica como el primer comentario de la tarea y el vínculo del subproceso de Slack.
 1. A continuación, publique el texto completo y literal del mensaje de Slack (todos los campos de plantilla, no una paráfrasis) como un comentario en la tarea recién creada, a través de `comment-stream_create_comment` (`objectCode` `task`, `objectID` el ID de la nueva tarea): esta herramienta no tiene un límite de longitud comparable. Incluya `content` (texto sin formato) y `contentHTML` (estructurados con encabezados/listas, no solo etiquetas `<p>` vacías).
 
+Texto de la nota de la versión para el campo `DE:Release notes`: inicie la descripción con el beneficio del usuario, con el formato &quot;Para {benefit}, hemos {change}&quot;. Por ejemplo, &quot;Para evitar que las integraciones se rompan cuando una persona abandona la compañía, hemos agregado ...&quot;.
+
 Formato de nota de versión para el campo `DE:Release notes`. Comience siempre con `***FUSION***` en su propia línea, luego una línea en blanco y el título: esto marca la nota como perteneciente a Fusion (a diferencia de Core Workfront) de un vistazo:
 
 ```markdown
@@ -110,7 +118,7 @@ Antes de crear la llamada, llame a `read_workflow_docs` con `workfront://tools/c
 
 Informe claramente:
 
-* La rama que ha creado (confirmada localmente, no insertada y sin solicitud de extracción abierta, por el paso 2).
+* La rama en la que ha trabajado (nada confirmado, insertado o abierto como solicitud de extracción, por Paso 2).
 * Qué archivo(s) de documentación ha cambiado y qué ha añadido.
 * Que los artículos modificados se enumeran en el campo `Articles to update` de la tarea.
 * El nombre de la rama que ingresó en el campo `Documentation Branch` de la tarea.
