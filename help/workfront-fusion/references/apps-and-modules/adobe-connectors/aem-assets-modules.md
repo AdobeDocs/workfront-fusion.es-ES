@@ -23,10 +23,10 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 21dd35cc2e766e508763ad8cc784803d9b6a4f8f
 workflow-type: tm+mt
-source-wordcount: '3825'
-ht-degree: 99%
+source-wordcount: '4406'
+ht-degree: 87%
 ---
 # Módulos de Adobe Experience Manager Assets
 
@@ -111,15 +111,21 @@ Para crear una conexión para los módulos de Adobe Experience Manager Assets:
 
      Esta configuración requiere información de Adobe Admin Console.
 
-   * **Operaciones básicas de AEM Assets (Adobe Managed Services)**
+   * **AEM Assets básicos**
 
-     Esta configuración requiere un nombre de usuario y una contraseña.
+     Esta configuración es para Adobe Managed Services y requiere un nombre de usuario y una contraseña.
+
+   * **AEM Assets de servidor a servidor**
+
+     Esta configuración requiere credenciales de servidor a servidor OAuth de AEM Developer Console.
 
 3. Rellene los campos del tipo de conexión que está creando.
 
    Para AEM as a Cloud Services, consulte [Configuración de la conexión para AEM Assets as a Cloud Service](#configure-the-connection-for-aem-assets-as-a-cloud-service).
 
-   Para las operaciones básicas de AEM Assets (Adobe Managed Services), consulte [Configuración de la conexión para las operaciones básicas de AEM Assets](#configure-the-connection-for-aemassets-basic-adobe-managed-services).
+   Para AEM Assets Basic, consulte [Configuración de la conexión para AEM Assets Basic](#configure-the-connection-for-aemassets-basic-adobe-managed-services).
+
+   Para AEM Assets Servidor a servidor, consulte [Configuración de la conexión para AEM Assets Servidor a servidor](#configure-the-connection-for-aem-assets-server-to-server).
 
 4. Haga clic en **Continuar** para guardar la conexión y volver al módulo.
 
@@ -187,6 +193,10 @@ Para crear una conexión para los módulos de Adobe Experience Manager Assets:
                   <td role="rowheader">URL de autenticación</td>
                   <td>Introduzca la URL de autenticación de esta cuenta.</td>
               </tr>
+              <tr>
+                  <td role="rowheader">Certificado de CA de confianza (PEM)</td>
+                  <td>Opcional. Haga clic en <b>Mostrar configuración avanzada</b> para mostrar este campo. Utilícelo si el servidor de Adobe Experience Manager utiliza un certificado de una autoridad de certificación privada o un certificado autofirmado. Para obtener instrucciones, consulte <a href="#trusted-ca-certificate-pem">Certificado de CA de confianza (PEM)</a>.</td>
+              </tr>
           </tbody>
       </table>
 
@@ -215,8 +225,101 @@ Para crear una conexión para los módulos de Adobe Experience Manager Assets:
                 <td role="rowheader">Contraseña</td>
                 <td>Introduzca la contraseña de la cuenta de AEM Assets que utiliza esta conexión.</td>
             </tr>
+            <tr>
+                <td role="rowheader">Certificado de CA de confianza (PEM)</td>
+                <td>Opcional. Haga clic en <b>Mostrar configuración avanzada</b> para mostrar este campo. Utilícelo si el servidor de Adobe Experience Manager utiliza un certificado de una autoridad de certificación privada o un certificado autofirmado. Para obtener instrucciones, consulte <a href="#trusted-ca-certificate-pem">Certificado de CA de confianza (PEM)</a>.</td>
+            </tr>
         </tbody>
     </table>
+
+### Configuración de la conexión para AEM Assets de servidor a servidor {#configure-the-connection-for-aem-assets-server-to-server}
+
+Puede utilizar la conexión de servidor a servidor en los siguientes módulos:
+
+* Carga completa
+* Copiar una carpeta o un recurso
+* Crear un registro
+* Eliminar una carpeta, un recurso o una representación
+* Obtener un listado de carpetas
+* Obtener almacenamiento con firma previa
+* Iniciar carga
+* Mover una carpeta o un recurso
+* Actualizar un registro
+* Cargar un recurso
+
+>[!NOTE]
+>
+>Al seleccionar la conexión de servidor a servidor en un módulo, no se conceden permisos de AEM adicionales. La cuenta técnica aún necesita acceder al entorno, las carpetas y las operaciones relevantes.
+
+<table style="table-layout:auto"> 
+        <col/>
+        <col/>
+        <tbody>
+            <tr>
+                <td role="rowheader">Nombre de la conexión</td>
+                <td>Introduzca un nombre para esta conexión.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">URL de instancia sin una barra inclinada final</td>
+                <td>Introduzca la URL de la instancia de Adobe Experience Manager. No incluya una barra diagonal <code>/</code> al final de la URL.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Opciones de relleno de los detalles de la cuenta</td>
+                <td>
+                    <p>Select cómo desea proporcionar sus credenciales:</p>
+                    <ul>
+                        <li><p><b>Proporcionar JSON</b>: pegue las credenciales como JSON.</p></li>
+                        <li><p><b>Escribir manualmente</b>: escriba cada valor en su propio campo.</p></li>
+                    </ul>
+                    <p>Las conexiones existentes que configuró manualmente siguen funcionando.</p>
+                </td>
+            </tr>
+            <tr>
+                <td role="rowheader">Detalles técnicos de la cuenta en formato JSON</td>
+                <td>
+                    <p>Si proporciona JSON, pegue las credenciales de servidor a servidor de OAuth que descargó de AEM Developer Console al crear el secreto de cliente. Workfront Fusion acepta el JSON sin procesar o JSON dentro de un objeto <code>integration</code>.</p>
+                    <p>El JSON debe contener lo siguiente:</p>
+                    <ul>
+                        <li><p>El nombre del host del extremo IMS</p></li>
+                        <li><p>Los ámbitos de OAuth</p></li>
+                        <li><p>El ID del cliente de la cuenta técnica</p></li>
+                        <li><p>El valor secreto de cliente. Utilice el valor, no el ID del secreto.</p></li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td role="rowheader">Id. de cliente</td>
+                <td>Si introduce los detalles manualmente, introduzca el ID de cliente de la cuenta técnica desde AEM Developer Console.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Secreto de cliente</td>
+                <td>Si introduce los detalles manualmente, introduzca el valor del secreto de cliente desde AEM Developer Console. Introduzca el valor, no el ID del secreto.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Ámbitos</td>
+                <td>Si introduce los detalles manualmente, introduzca los ámbitos de OAuth para la conexión.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Certificado de CA de confianza (PEM)</td>
+                <td>Opcional. Haga clic en <b>Mostrar configuración avanzada</b> para mostrar este campo. Utilícelo si el servidor de Adobe Experience Manager utiliza un certificado de una autoridad de certificación privada o un certificado autofirmado. Para obtener instrucciones, consulte <a href="#trusted-ca-certificate-pem">Certificado de CA de confianza (PEM)</a>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+### Certificado de CA de confianza (PEM) {#trusted-ca-certificate-pem}
+
+Las conexiones de as a Cloud Service de AEM Assets, AEM Assets Basic y AEM Assets de servidor a servidor tienen un campo avanzado opcional, **Certificado de CA de confianza (PEM)**. Permite confiar en una autoridad de certificación privada o en un certificado de servidor de AEM autofirmado. Esto resulta principalmente útil si utiliza un servidor Adobe Experience Manager local.
+
+Para utilizar este campo:
+
+* Pegue el certificado PEM público completo, incluidas sus `BEGIN CERTIFICATE` y `END CERTIFICATE` líneas.
+* Para confiar en más de un certificado, como una CA raíz y una CA intermedia, péguelos juntos en el mismo campo.
+* Nunca proporcione una clave privada.
+* Si el servidor utiliza un certificado de confianza pública normal, deje vacío el campo.
+
+>[!NOTE]
+>
+>La verificación del certificado permanece habilitada. El certificado del servidor debe ser válido, no caducado y debe coincidir con el nombre de host de la URL de instancia. Proporcionar un certificado no evita la inclusión en la lista de permitidos de red, la autenticación ni los permisos de AEM.
 
 
 ## Módulos de Adobe Experience Manager Assets y sus campos
@@ -499,7 +602,7 @@ Este módulo de acción realiza una llamada API personalizada a la API de Adobe 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Método</p> </td> 
-   <td> <p>Seleccione el método de petición HTTP que necesita para configurar la llamada de la API. Para obtener más información, consulte <a href="/help/workfront-fusion/references/modules/http-request-methods.md" class="MCXref xref">Métodos de petición HTTP</a>.</p> </td> 
+   <td> <p>Seleccione el método de petición HTTP que necesita para configurar la llamada API. Para obtener más información, consulte <a href="/help/workfront-fusion/references/modules/http-request-methods.md" class="MCXref xref">Métodos de petición HTTP</a>.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Encabezados</td> 
@@ -511,7 +614,7 @@ Este módulo de acción realiza una llamada API personalizada a la API de Adobe 
   </tr> 
   <tr> 
    <td role="rowheader">Cuerpo</td> 
-   <td> <p>Añada el contenido del cuerpo para la llamada de API en forma de objeto JSON estándar.</p> <p>Nota:  <p>Cuando utilice afirmaciones condicionales como <code>if</code> en su JSON, coloque las comillas fuera de la afirmación condicional.</p> 
+   <td> <p>Añada el contenido del cuerpo para la llamada API en forma de objeto JSON estándar.</p> <p>Nota:  <p>Cuando utilice afirmaciones condicionales como <code>if</code> en su JSON, coloque las comillas fuera de la afirmación condicional.</p> 
      <div class="example" data-mc-autonum="<b>Example: </b>"> 
       <p> <img src="/help/workfront-fusion/references/apps-and-modules/assets/quotes-in-json-350x120.png" style="width: 350;height: 120;"> </p> 
      </div> </p> </td> 
