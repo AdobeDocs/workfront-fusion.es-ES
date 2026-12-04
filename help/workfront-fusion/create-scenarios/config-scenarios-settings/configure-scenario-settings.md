@@ -12,10 +12,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: cc160f0e8c2465b4f102b6d1755088335b2a9fe5
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '1757'
-ht-degree: 37%
+source-wordcount: '1950'
+ht-degree: 30%
 ---
 # Establecer la configuración del escenario
 
@@ -126,7 +126,7 @@ Una vez ejecutado un escenario, puede mostrar de forma predeterminada informaci�
 >
 >Si habilita esta opción, puede resultar difícil resolver los errores que pueden producirse durante la ejecución de un escenario.
 
-### [!UICONTROL Permitir almacenar ejecuciones incompletas]
+### [!UICONTROL Permitir el almacenamiento de ejecuciones incompletas]
 
 Esta opción determina cómo procede Adobe Workfront Fusion si se produce un error durante la ejecución de un escenario. Con esta opción habilitada, el escenario se detiene y se mueve a la carpeta de ejecución incompleta. Esto le ofrece la posibilidad de solucionar el problema y seguir ejecutando desde el lugar en el que se detuvo el escenario. Si esta opción está desactivada, la ejecución del escenario se detiene y se inicia una fase de reversión.
 
@@ -146,7 +146,25 @@ Para obtener más información sobre las advertencias, consulte [Tipos de error]
 
 ### [!UICONTROL Confirmación automática]
 
-La configuración de [!UICONTROL confirmación automática] se aplica a las transacciones y define la forma de procesar un escenario. Si la opción de confirmación automática está activada, la fase de confirmación de cada módulo se inicia inmediatamente después de completar la fase de operación. Con la opción de confirmación automática desactivada, no se produce ninguna confirmación hasta que se ejecutan las operaciones para todos los módulos (este es el modo predeterminado).
+La configuración [!UICONTROL Confirmación automática] se aplica a las transacciones y define cómo se procesa un escenario. Esta opción está activada de forma predeterminada en los nuevos escenarios.
+
+* **Activado:** La fase de confirmación de cada módulo se inicia inmediatamente después de que se haya completado la fase de operación de ese módulo. Los datos se confirman de inmediato y no se pueden restaurar si se produce un error.
+* **Desactivado:** No se realiza ninguna confirmación hasta que se complete la fase de operación para todos los módulos del escenario.
+
+No todos los módulos admiten la transaccionalidad. Las transacciones sólo son compatibles con módulos marcados con la etiqueta &quot;ACID&quot;.
+
+Desactive [!UICONTROL confirmación automática] cuando necesite que todos los módulos se realicen correctamente antes de confirmar los cambios. Por ejemplo, desactívelo cuando un error en un módulo posterior deba revertir los cambios realizados por módulos anteriores.
+
+Para obtener información acerca de cómo afecta la configuración de confirmación a las ejecuciones con errores, vea [[!UICONTROL déclencheur de confirmación en último lugar]](#commit-trigger-last) y [[!UICONTROL Permitir el almacenamiento de ejecuciones incompletas]](#allow-storing-of-incomplete-executions).
+
+### [!UICONTROL déclencheur de confirmación el último]
+
+La configuración [!UICONTROL Confirmar déclencheur del último] controla cuándo se confirma el módulo de déclencheur. Esta opción está activada de forma predeterminada en los nuevos escenarios.
+
+* **Activado:** El déclencheur se confirma solamente después de que el resto de la ejecución del escenario se realice correctamente. Si un módulo falla, el déclencheur no se confirma, por lo que el elemento con error se recoge de nuevo en la siguiente ejecución.
+* **Desactivado:** El déclencheur se confirma antes de la ejecución. Un elemento que falla más adelante en la ejecución puede omitirse sin previo aviso.
+
+Deje [!UICONTROL Confirmar déclencheur en último lugar] activado a menos que tenga un motivo específico para desactivarlo. Por ejemplo, desactívelo cuando el reprocesamiento de un elemento fallido pueda causar efectos secundarios duplicados.
 
 ### Número máximo de ciclos
 
