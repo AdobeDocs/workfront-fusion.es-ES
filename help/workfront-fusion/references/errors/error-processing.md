@@ -17,9 +17,9 @@ feature_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '1227'
+source-wordcount: '1228'
 ht-degree: 35%
 ---
 # Tipos de error
@@ -71,7 +71,7 @@ Los errores de conexión son uno de los errores más comunes. Por lo general, se
     Para obtener más información sobre las ejecuciones incompletas, vea [Ver y resolver ejecuciones incompletas](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
   * Si esta opción está desactivada, la ejecución del escenario finaliza con un error seguido de una fase de reversión. A continuación, Workfront Fusion intenta repetidamente volver a ejecutar el escenario en intervalos de tiempo crecientes. Si todos los intentos fallan, Workfront Fusion desactiva el escenario.
 
-  Para obtener más información sobre la opción de configuración Permitir el almacenamiento de ejecuciones incompletas, consulte [Permitir el almacenamiento de ejecuciones incompletas](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-incomplete-executions) en el artículo Configurar opciones de escenario.
+  Para obtener más información sobre la opción de configuración Permitir el almacenamiento de ejecuciones incompletas, consulte [Permitir el almacenamiento de ejecuciones incompletas](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-of-incomplete-executions) en el artículo Configurar opciones de escenario.
 
 ### Incremento de los intervalos de tiempo
 

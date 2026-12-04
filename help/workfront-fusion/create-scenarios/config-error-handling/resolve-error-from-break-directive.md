@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 850372a59529141a31a1a55035c55a3e506e69fb
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '516'
+source-wordcount: '517'
 ht-degree: 67%
 ---
 # Resolver errores gestionados por la directiva de interrupción
@@ -58,7 +58,7 @@ Puede resolver el error manualmente actualizando el escenario (si es necesario) 
 También puede configurar el escenario para que procese automáticamente una ejecución incompleta haciendo que se vuelva a ejecutar el escenario. Para configurar el módulo de forma que procese las ejecuciones incompletas:
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea agregar la solución.
+1. Select especifica el escenario en el que desea agregar la solución.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. Haga clic en el icono **Control de flujo** ![Control de flujo](assets/flow-control-icon.png) y seleccione **Salto**.
 1. Dentro del módulo Salto, habilite la opción [!UICONTROL **Finalizar ejecución automáticamente**].
@@ -82,4 +82,4 @@ Hay algunas excepciones al almacenamiento de las ejecuciones en Ejecuciones inco
 
 ## Recursos
 
-Para obtener más información, consulte [Permitir el almacenamiento de ejecuciones incompletas](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-incomplete-executions) en el artículo Configurar opciones de escenario.
+Para obtener más información, vea [Permitir el almacenamiento de ejecuciones incompletas](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-of-incomplete-executions) en el artículo Configurar opciones de escenario.
