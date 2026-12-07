@@ -3,10 +3,10 @@ user-guide-title: Documentación de Adobe Workfront Fusion
 breadcrumb-title: Adobe Workfront Fusion
 user-guide-description: Utilice los documentos, tutoriales y recursos adicionales para obtener información sobre cómo implementar y utilizar Adobe Workfront de forma eficaz en su organización.
 nudge: true
-source-git-commit: 68aa16c3b829de52b427aae747e44f3adb1fd6ae
+source-git-commit: d8a4d29bc8884fe565350cd270f87744e6764ecb
 workflow-type: tm+mt
-source-wordcount: '2868'
-ht-degree: 46%
+source-wordcount: '2877'
+ht-degree: 45%
 ---
 
 # Documentación de Adobe Workfront Fusion {#using}
@@ -15,6 +15,7 @@ ht-degree: 46%
 * Actividad de la versión de Fusion {#fusion-release-activity}
   * [Actividad en la versión de Adobe Workfront Fusion](/help/workfront-fusion/fusion-product-releases/fusion-release-activity.md)
   * Versiones de Fusion: 2026 {#fusion-releases-2026}
+    * [Actividad de la versión de Workfront Fusion: Semana del 7 de diciembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-12-7.md)
     * [Actividad de la versión de Workfront Fusion: Semana del 30 de noviembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-30.md)
     * [Actividad de la versión de Workfront Fusion: Semana del 23 de noviembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-23.md)
     * [Actividad de la versión de Workfront Fusion: Semana del 16 de noviembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-16.md)
