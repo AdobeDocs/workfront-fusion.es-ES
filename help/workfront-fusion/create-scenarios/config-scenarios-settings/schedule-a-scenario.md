@@ -13,14 +13,16 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '575'
-ht-degree: 34%
+source-wordcount: '599'
+ht-degree: 33%
 ---
 # Programar un escenario
 
 De forma predeterminada, un escenario se ejecuta cada 15 minutos. Puede cambiar esto definiendo cuándo y con qué frecuencia se ejecuta un escenario activado. Los escenarios de fusión pueden programarse para que se ejecuten incluso cada 5 minutos.
+
+Las ejecuciones programadas de un escenario nunca se superponen. Para obtener más información, consulte [Ejecuciones programadas](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#scheduled-runs) y [Lote en una programación](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#batch-on-a-schedule) en el artículo Acelerar escenarios.
 
 ## Requisitos de acceso
 
@@ -54,7 +56,7 @@ Para obtener más información sobre el contenido de esta tabla, consulte [Requi
 ## Programar un escenario
 
 1. Haga clic en la ficha **Escenario** en el panel izquierdo.
-1. Seleccione el escenario que desee programar.
+1. Select especifica el escenario que desea programar.
 1. En la esquina superior derecha de la página de detalles del escenario, haga clic en **[!UICONTROL Opciones]** > **[!UICONTROL Programación]**
 
    O
@@ -69,14 +71,14 @@ Para obtener más información sobre el contenido de esta tabla, consulte [Requi
     <tbody> 
      <tr> 
       <td role="rowheader">[!UICONTROL Ejecutar escenario]</td> 
-      <td> <p>Seleccione la frecuencia con la que desea ejecutar el escenario y, a continuación, seleccione el intervalo.</p> 
+      <td> <p>Select especifica la frecuencia con la que desea ejecutar el escenario y, a continuación, seleccione el intervalo.</p> 
        <ul> 
         <li> <p><strong>[!UICONTROL A intervalos regulares]</strong> </p> <p>Introduzca el número de minutos entre ejecuciones. El valor predeterminado es 15 minutos.</p> </li> 
         <li> <p><strong>[!UICONTROL Una Vez]</strong> </p> <p>Escriba la fecha y la hora en que desea que se ejecute el escenario. Use el formato <code>MM/DD/YYYY h:mm A</code>. Ejemplo: <code>06/25/2019 11:00 PM</code>.</p> </li> 
         <li> <p><strong>[!UICONTROL Todos los días]</strong> </p> <p>Introduzca la hora a la que desea que se ejecute el escenario. Use el formato <code>h:mm A</code>. Ejemplo: <code>11:00 PM</code>.</p> </li> 
-        <li> <p><strong>[!UICONTROL Días de la semana]</strong> </p> <p>Días: seleccione los días de la semana en los que desea que se ejecute el escenario. Puede seleccionar uno o más días.</p> <p>Hora: introduzca la hora a la que desea que se ejecute el escenario en los días seleccionados. Use el formato <code>h:mm A</code>. Ejemplo: <code>11:00 PM</code></p> </li> 
-        <li> <p><strong>[!UICONTROL Días del mes]</strong> </p> <p>Días: seleccione los días del mes en que desea que se ejecute el escenario. Puede seleccionar uno o más días.</p> <p>Hora: introduzca la hora a la que desea que se ejecute el escenario en los días seleccionados. Use el formato <code>h:mm A</code>. Ejemplo: <code>11:00 PM</code></p> </li> 
-        <li> <p><strong>[!UICONTROL Fechas especificadas]</strong> </p> <p>Meses: seleccione los meses en los que desea ejecutar el escenario. Puede seleccionar uno o más meses.</p> <p>Días: seleccione los días del mes en que desea que se ejecute el escenario. Puede seleccionar uno o más días.</p> <p>Hora: introduzca la hora a la que desea que se ejecute el escenario en los días seleccionados. Use el formato <code>h:mm A</code>. Ejemplo: <code>11:00 PM</code></p> </li> 
+        <li> <p><strong>[!UICONTROL Días de la semana]</strong> </p> <p>Días: Select especifica los días de la semana en los que desea que se ejecute el escenario. Puede seleccionar uno o más días.</p> <p>Hora: introduzca la hora a la que desea que se ejecute el escenario en los días seleccionados. Use el formato <code>h:mm A</code>. Ejemplo: <code>11:00 PM</code></p> </li> 
+        <li> <p><strong>[!UICONTROL Días del mes]</strong> </p> <p>Días: Select especifica los días del mes en los que desea que se ejecute el escenario. Puede seleccionar uno o más días.</p> <p>Hora: introduzca la hora a la que desea que se ejecute el escenario en los días seleccionados. Use el formato <code>h:mm A</code>. Ejemplo: <code>11:00 PM</code></p> </li> 
+        <li> <p><strong>[!UICONTROL Fechas especificadas]</strong> </p> <p>Meses: Select especifica los meses en los que desea ejecutar el escenario. Puede seleccionar uno o más meses.</p> <p>Días: Select especifica los días del mes en los que desea que se ejecute el escenario. Puede seleccionar uno o más días.</p> <p>Hora: introduzca la hora a la que desea que se ejecute el escenario en los días seleccionados. Use el formato <code>h:mm A</code>. Ejemplo: <code>11:00 PM</code></p> </li> 
        </ul> <p>Nota: Debe existir una fecha para que un escenario se ejecute en esa fecha. Por ejemplo, un escenario programado solo para el 31 del mes no se ejecutará en febrero, abril, junio, septiembre o noviembre, porque esos meses no tienen un día 31.</p> </td> 
      </tr> 
      <tr> 

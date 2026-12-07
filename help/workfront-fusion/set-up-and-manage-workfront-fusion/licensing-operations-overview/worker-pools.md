@@ -10,10 +10,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: b800142d824927e5765eed50a831731e6b5d9925
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '483'
-ht-degree: 19%
+source-wordcount: '506'
+ht-degree: 18%
 ---
 # Grupos de trabajo
 
@@ -58,6 +58,8 @@ Un grupo de trabajo es una forma de procesar ejecuciones de escenarios en parale
 * Una cola de ejecución.
 
 Cuando se ejecuta un escenario, pasa a la cola de ejecución del grupo de trabajo. Los trabajadores del grupo extraen continuamente tareas del grupo de ejecución y las procesan en paralelo.
+
+Para obtener más información sobre cómo los escenarios comparten trabajadores y las formas de acelerar o controlar cómo se ejecutan los escenarios, consulte [Acelerar los escenarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md).
 
 Si la profundidad de la cola de ejecución aumenta y se utilizan todos los trabajadores existentes, Workfront Fusion escala automáticamente el grupo añadiendo más trabajadores. Esta escala es dinámica y está impulsada por eventos, lo que significa que la capacidad precisa o se contrae en función de la carga en tiempo real sin que su organización ni usted realicen ninguna acción.
 

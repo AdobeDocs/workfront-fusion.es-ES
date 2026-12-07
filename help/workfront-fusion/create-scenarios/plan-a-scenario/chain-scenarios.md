@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1744'
-ht-degree: 9%
+source-wordcount: '1780'
+ht-degree: 8%
 ---
 # Encadenar varios escenarios juntos
 
@@ -33,6 +33,8 @@ Puede llamar a varios escenarios secundarios desde un escenario principal y a un
 Cuando un escenario principal está esperando que un escenario secundario devuelva datos, ese tiempo no se cuenta para el tiempo de espera del escenario principal. Por ejemplo, un escenario principal llama a 5 escenarios secundarios, cada uno de los cuales tarda 10 minutos en ejecutarse, para un total de 50 minutos. Los módulos del propio escenario principal tardan 15 minutos en ejecutarse. El escenario principal no agota el tiempo de espera, aunque haya transcurrido un total de 65 minutos, lo que supera el límite de tiempo de espera de 40 minutos.
 
 Para obtener más información sobre las protecciones de rendimiento de Fusion, incluidos los tiempos de espera, consulte [protecciones de rendimiento de Fusion](/help/workfront-fusion/references/scenarios/fusion-performance-guardrails.md).
+
+Para obtener información sobre el uso de escenarios encadenados para acelerar el procesamiento, incluidos los escenarios de activación y olvido y de abandono de la secuencia de comandos, vea [Cadena: esperar o activar y olvidar](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#chain-wait-or-fire-and-forget) y [Desplazarse hacia escenarios secundarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#fan-out-to-child-scenarios) en el artículo Acelerar los escenarios.
 
 Para obtener instrucciones sobre la configuración de módulos de cadena, consulte [Módulos de cadena](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md).
 

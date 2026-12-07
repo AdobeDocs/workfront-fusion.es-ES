@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '913'
+source-wordcount: '930'
 ht-degree: 10%
 ---
 # Módulos de cadena
@@ -98,11 +98,11 @@ Este módulo se encuentra en el escenario principal. Los campos reflejan la estr
 >
 > Revise lo siguiente antes de configurar este módulo en un escenario de producción:
 >
-> * **No habilitar el último Déclencheur de confirmación (CTL)** en este escenario cuando se deshabilite Fire and Olvidar. CTL volverá a intentar el escenario cuando suspenda la espera de una respuesta secundaria, lo que crea un bucle de reintento ilimitado.
+> * **No habilitar el déclencheur de confirmación el último** en este escenario cuando Fire and Olvidar esté deshabilitado. El último déclencheur de confirmación volverá a intentar el escenario cuando suspenda la espera de una respuesta secundaria, lo que crea un bucle de reintento ilimitado.
 > * **Tenga cuidado al colocar este módulo dentro de un iterador.** La distribución de un escenario secundario para cada elemento en un iterador grande crea una carga de plataforma significativa. Considere la posibilidad de integrar la lógica del escenario secundario o precalcular búsquedas compartidas fuera del iterador.
 > * **Despedir y olvidar** significa que el padre no tiene visibilidad sobre si el hijo se ejecutó o tuvo éxito. Utilícelo únicamente cuando los errores secundarios se supervisen de forma independiente.
 >
-> Para obtener instrucciones de diseño completas, vea [Encadenar varios escenarios](https://experienceleague.adobe.com/es/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
+> Para obtener instrucciones de diseño completas, vea [Encadenar varios escenarios](https://experienceleague.adobe.com/en/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
 
 >[!NOTE]
 >
@@ -122,6 +122,8 @@ Para configurar el módulo Llamar a un escenario secundario
 
 1. Escriba o asigne la información que se va a pasar al escenario secundario en el módulo Llamar a un escenario secundario.
 1. (Condicional) Si desea que el escenario principal continúe su ejecución sin esperar una respuesta del escenario secundario, habilite la opción **Fire and Olvidar**.
+
+   Para obtener más información, vea [Cadena: esperar o activar y olvidar](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#chain-wait-or-fire-and-forget) en el artículo Acelerar escenarios.
 1. Haga clic en **Aceptar** para guardar el módulo.
 
 >[!NOTE]

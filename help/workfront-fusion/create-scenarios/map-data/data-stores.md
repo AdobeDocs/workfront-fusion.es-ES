@@ -16,9 +16,9 @@ topic_v2:
     internal-label: Customer experience
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1366'
+source-wordcount: '1394'
 ht-degree: 11%
 ---
 # Creación y administración de almacenes de datos
@@ -40,6 +40,8 @@ Para obtener información sobre el uso de módulos de almacén de datos, consult
 Para ver un vídeo introductorio a los almacenes de datos en Workfront Fusion, consulte:
 
 * [Almacenes de datos](https://video.tv.adobe.com/v/3427029/){target=_blank}
+
+Para ver un ejemplo de cómo usar un almacén de datos para procesar registros en un orden correcto, vea [Cola justa en un almacén de datos](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#fair-queue-in-a-data-store) en el artículo Acelerar escenarios.
 
 ## Requisitos de acceso
 
@@ -81,9 +83,9 @@ Las instancias de Fusion del paquete de Ultimate reciben:
 * 100 MB de espacio
 * 50 almacenes de datos
 
-### Seleccionar y Prime planes
+### Planes de Select y Prime
 
-Las instancias de Fusion en los paquetes Select o Prime reciben:—>
+Las instancias de Fusion en los paquetes de Select o Prime reciben:—>
 
 * 100 MB para las primeras 500K operaciones.
 
@@ -127,7 +129,7 @@ Para poder utilizar un almacén de datos en un módulo, debe crear el almacén d
       <td> <p>[!UICONTROL Data Structure]</p> </td> 
       <td> <p>Una estructura de datos es una lista de las columnas de una tabla. Esta lista indica el nombre de columna y el tipo de datos.</p> <p>Realice una de las siguientes acciones:</p> 
        <ul> 
-        <li><b>Seleccione una estructura de datos que ya se haya creado</b></li> 
+        <li><b>Select tiene una estructura de datos que ya se ha creado</b></li> 
         <li><b>Agregar nueva estructura de datos</b> <p>Haga clic en <strong>[!UICONTROL Agregar]</strong> para crear una nueva estructura de datos.</p> <p>Para obtener más información, consulte la sección <a href="#set-up-the-data-structure" class="MCXref xref">Configurar la estructura de datos</a> en este artículo.</p> </li> 
         <li style="font-weight: bold;"> <p>Deje el campo vacío.</p> <p style="font-weight: normal;">Si no selecciona ni añade una estructura de datos, la base de datos solo contendrá la clave principal. Este tipo de base de datos es útil si sólo desea guardar claves y sólo le interesa saber si existe o no una clave específica en la base de datos.</p> </li> 
        </ul> </td> 

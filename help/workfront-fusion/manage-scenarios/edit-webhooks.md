@@ -10,10 +10,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '302'
-ht-degree: 5%
+source-wordcount: '379'
+ht-degree: 4%
 ---
 # Editar webhooks
 
@@ -56,3 +56,11 @@ Puede editar los webhooks desde un escenario o desde la lista de Webhooks.
 1. En el banner azul en la parte inferior de la pantalla, haz clic en **Editar**.
 1. Realice los cambios que desee en el webhook.
 1. Haga clic en **Guardar** para guardar el webhook y volver a la lista de webhooks.
+
+## Establecer la prioridad de un gancho web
+
+Todos los escenarios de un grupo de trabajo comparten una cola. Cuando muchos escenarios compiten por trabajadores, los mensajes de un webhook con mayor prioridad se procesan primero. Una ejecución que ya está en curso no se interrumpe.
+
+Estableces la prioridad de un webhook en la columna **Prioridad** de la página **Webhooks**. Los administradores de equipos, administradores de organizaciones y propietarios de organizaciones pueden cambiar la prioridad de un webhook.
+
+Para obtener más información, consulte [Prioridad de webhook](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#webhook-priority) en el artículo Acelerar escenarios.

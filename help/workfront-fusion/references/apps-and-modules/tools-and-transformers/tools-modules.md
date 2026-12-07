@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '2290'
-ht-degree: 89%
+source-wordcount: '2317'
+ht-degree: 88%
 ---
 # [!UICONTROL Herramientas]
 
@@ -138,7 +138,7 @@ Este módulo devuelve un valor incrementado en 1 después de cada ciclo o cada e
  <tbody> 
   <tr> 
    <td role="rowheader">[!UICONTROL Reset a value]</td> 
-   <td> <p>Seleccione cuando desee que el módulo restablezca el valor. Es entonces cuando desea que el valor comience de nuevo en el primer valor.</p> 
+   <td> <p>Select cuando desee que el módulo restablezca el valor. Es entonces cuando desea que el valor comience de nuevo en el primer valor.</p> 
     <ul> 
      <li>[!UICONTROL After one cycle]</li> 
      <li>[!UICONTROL After one scenario run]</li> 
@@ -228,6 +228,8 @@ Este módulo crea una variable que otros módulos pueden asignar en la ruta. La 
 Este módulo le permite retrasar el flujo del escenario hasta 300 segundos (5 minutos).
 
 Esta función puede resultar útil, por ejemplo, si desea reducir la carga del servidor de servicio de [!DNL target] o para imitar el comportamiento humano al enviar SMS o correos electrónicos masivos.
+
+Un escenario de suspensión mantiene un trabajador que no está disponible para otros escenarios del grupo de trabajadores. Para obtener más información, consulte [Duermen](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sleeps) en el artículo Acelerar los escenarios.
 
 <table style="table-layout:auto"> 
  <col> 

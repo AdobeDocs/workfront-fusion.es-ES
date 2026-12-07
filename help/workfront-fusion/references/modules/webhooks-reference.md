@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1311'
-ht-degree: 26%
+source-wordcount: '1344'
+ht-degree: 25%
 ---
 # Déclencheur instantáneos (webhooks)
 
@@ -108,7 +108,7 @@ Cuando se configura un déclencheur instantáneo, se le pide que seleccione cuá
 
 ![Configuración de horario](assets/schedule-setting.png)
 
-Seleccione `Immediately` para ejecutar el escenario inmediatamente cuando Workfront Fusion reciba nuevos eventos del servicio. Estos eventos se envían inmediatamente a una cola y, a continuación, se procesan en el escenario de uno en uno, en el mismo orden en que se reciben los datos.
+Select `Immediately` para ejecutar el escenario inmediatamente cuando Workfront Fusion reciba nuevos eventos del servicio. Estos eventos se envían inmediatamente a una cola y, a continuación, se procesan en el escenario de uno en uno, en el mismo orden en que se reciben los datos.
 
 Cuando se ejecuta el escenario, se cuenta la cantidad total de eventos pendientes que esperan en la cola y el escenario realiza tantos ciclos como eventos pendientes, procesando un evento por ciclo.
 
@@ -177,6 +177,8 @@ Los webhooks desactivados se eliminan y no se registran automáticamente si no e
 ## Webhooks personalizados
 
 Puede crear sus propios webhooks. Para obtener más información, consulte [Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md).
+
+Para obtener información sobre cómo llamar a un webhook personalizado en un escenario secundario y si el escenario principal espera una respuesta, consulte [Llamar a un escenario secundario con HTTP](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#call-a-child-scenario-with-http) en el artículo Acelerar escenarios.
 
 ## Recursos
 
