@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: ddba13c9b0e8ad8eafd2bb4a44efcbd741f99a00
+source-git-commit: 1ad20e8fdb8f3c368426f57edb5bce7562e2ae8f
 workflow-type: tm+mt
-source-wordcount: '1505'
-ht-degree: 4%
+source-wordcount: '1977'
+ht-degree: 3%
 ---
 # Ver el panel de información de una organización
 
@@ -63,10 +63,15 @@ Para obtener más información sobre el contenido de esta tabla, consulte los [R
 
 -->
 
-En el panel de Fusion Insights, puede ver las siguientes métricas.
+En el panel de Fusion Insights, puede ver las métricas en las siguientes áreas.
+
+### Registros de ejecuciones fallidas
 
 * **Registros de ejecuciones con errores**
 Esta tabla enumera todas las ejecuciones de escenarios de advertencia o fallidas de su organización, para que pueda encontrar y solucionar problemas de ejecuciones sin salir del panel.
+
+### Operaciones
+
 * **Operaciones de organización**
 Este gráfico le permite ver el número de operaciones utilizadas en su organización. Puede seleccionar equipos o escenarios específicos y ver las operaciones de la última semana, mes o año.
 * **Operaciones por conector**
@@ -74,13 +79,47 @@ Este gráfico circular muestra qué conectores ejecutan la mayoría de las opera
 
   Para ver los detalles de un conector, pase el ratón sobre su sección del gráfico. Una ventana muestra el nombre del conector, el número de operaciones y su cuota del total de operaciones.
 * **Operaciones por equipo**
-Esta lista de clasificación muestra los equipos que ejecutaron la mayor cantidad de operaciones en la última semana, mes o año, con la participación de cada equipo en el total. Para filtrar los demás widgets por equipo, haga clic en el equipo.
+Esta lista de clasificación muestra los equipos que ejecutaron la mayor cantidad de operaciones en la última semana, mes o año, con la participación de cada equipo en el total. Para filtrar los demás widgets por equipo, incluido el widget de **colas de webhook**, haga clic en el equipo.
 * **Escenarios principales por operaciones**
 Este gráfico le permite ver qué escenarios están utilizando la mayoría de las operaciones. Puede seleccionar equipos específicos o ver los datos del último día, semana o mes.
+* **Almacenamiento del almacén de datos**
+Este widget muestra la cantidad de almacenes de datos de su equipo, por lo que puede identificar un almacén que esté a punto de quedarse sin espacio.
+
+  * El widget enumera los almacenes de datos del equipo seleccionado, el más grande primero, con los vacíos al final. Cada fila muestra el nombre del almacén. Para abrir la tienda, haga clic en el nombre.
+  * Cada barra muestra la cantidad de la capacidad propia del almacén utilizada, con la etiqueta `size / max size`. El color de la barra muestra lo llena que está la tienda:
+
+    * Azul: la tienda está en un nivel normal.
+    * Naranja, con el distintivo **[!UICONTROL High]**: La tienda tiene una capacidad del 50% o más.
+    * Rojo, con el distintivo **[!UICONTROL Límite cercano]**: La tienda tiene una capacidad del 80% o más.
+
+  * La esquina superior derecha del widget muestra cuánto almacenamiento ha asignado el equipo a todos sus almacenes de datos, en comparación con el límite de almacenamiento del equipo. Por ejemplo, &quot;70 MB de 500 MB asignados&quot;. Si el equipo no tiene límite, el widget muestra solo la cantidad asignada, por ejemplo &quot;70 MB asignados&quot;.
+  * El widget muestra los almacenes de datos de un equipo a la vez. Para elegir el equipo, utilice el selector de equipos en el encabezado Recursos. Al hacer clic en un equipo en el widget **Operaciones por equipo**, ese equipo también se selecciona en este widget.
+  * La lista carga más almacenes de datos a medida que se desplaza. Si el equipo no tiene almacenes de datos, el widget mostrará &quot;Aún no hay almacenes de datos&quot;. Si el widget no se puede cargar, muestra &quot;No se pudo cargar el almacenamiento del almacén de datos&quot;. Para actualizar el widget, haga clic en **[!UICONTROL Actualizar]**.
+
+  <!-- BECKY CHECK ME: The request refers to "the team picker in the Resources header", but this article does not describe a Resources section or header. Confirm the exact name and location of that header and picker in the live UI. Also confirm whether the Refresh button in the request is the widget's own Refresh button or the page-level Refresh button described under "Refresh the Insights dashboard", and whether "the top-right corner" is the top-right corner of the widget. -->
 
 >[!NOTE]
 >
 >El periodo de tiempo seleccionado en la parte superior de las secciones Operaciones se aplica a todas las métricas de esa sección.
+
+### Recursos
+
+>[!NOTE]
+>
+>El widget muestra los webhooks de un equipo a la vez. Para elegir el equipo, utilice el selector de equipos en el encabezado Recursos. Al hacer clic en un equipo en el widget **Operaciones por equipo**, ese equipo también se selecciona en este widget.
+
+* **colas de webhook**
+Este widget muestra cuáles de sus webhooks tienen eventos a la espera de ser procesados, para que pueda identificar un registro de pendientes antes de que los eventos se retrasen o pierdan.
+
+  * El widget solo enumera los ganchos web que tienen una cola, primero la más grande. Cada fila muestra el nombre del escenario, con el nombre del webhook debajo. Para abrir el escenario o el webhook, haga clic en el nombre.
+  * Cada barra muestra la cuota de la cola del límite de su organización, con la etiqueta `queued / limit – percent`. El color de la barra muestra lo llena que está la cola:
+
+    * Azul: la cola está en un nivel normal.
+    * Naranja, con distintivo **[!UICONTROL High]**: la cola está al 50% o más del límite.
+    * Rojo, con un distintivo **[!UICONTROL Límite cercano]**: La cola está al 80% o más del límite.
+
+  * Un distintivo **[!UICONTROL Deshabilitado]** significa que hay eventos en espera, pero nada los está procesando.
+  * La lista carga más webhooks a medida que se desplaza. Si no hay eventos en espera, el widget muestra &quot;Sin eventos en cola&quot;. Si el widget no se puede cargar, muestra &quot;No se pudieron cargar las colas del gancho web&quot;.
 
 <!--
 
@@ -165,7 +204,7 @@ Si elimina todos los widgets, la página muestra el mensaje &quot;No hay widgets
 
 ## Actualizar el panel de información
 
-Para volver a cargar los datos de cada widget, haz clic en **[!UICONTROL Actualizar]** junto a **[!UICONTROL Personalizar]**.
+Para volver a cargar los datos de cada widget, haz clic en el icono **[!UICONTROL Actualizar]** ![Actualizar icono](assets/refresh-icon.png) junto a **[!UICONTROL Personalizar]**.
 
 * Cada widget mantiene sus filtros.
 * El botón **[!UICONTROL Actualizar]** muestra un estado pendiente hasta que todos los widgets terminen de cargarse.
