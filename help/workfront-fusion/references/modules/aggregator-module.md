@@ -14,10 +14,10 @@ feature_v2:
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '810'
-ht-degree: 35%
+source-wordcount: '834'
+ht-degree: 34%
 ---
 # Módulo [!UICONTROL Aggregator]
 
@@ -101,6 +101,8 @@ La siguiente imagen muestra una configuración típica del módulo [!UICONTROL A
 >
 >Los paquetes generados por los módulos entre el módulo de origen y el módulo [!UICONTROL Aggregator] no son generados por el módulo [!UICONTROL Aggregator]. No se puede acceder a estos paquetes desde los módulos del flujo después de [!UICONTROL Aggregator]. Si necesita datos de un paquete generado por un módulo entre el módulo de origen y el módulo [!UICONTROL Aggregator], asegúrese de incluir el elemento proporcionado en la configuración del módulo [!UICONTROL Aggregator] (como en el campo [!UICONTROL Campos agregados] de la configuración del módulo [!UICONTROL Array aggregator]).
 
+
+Para obtener información sobre cómo los agregadores pueden reducir el número de llamadas que realiza un escenario, consulte [Iterator and aggregator](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#iterator-and-aggregator) en el artículo Acelerar los escenarios.
 
 ## Escenario de ejemplo de cómo funcionan los agregadores
 

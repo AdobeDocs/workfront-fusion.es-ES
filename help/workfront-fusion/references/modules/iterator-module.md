@@ -14,10 +14,10 @@ feature_v2:
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '616'
-ht-degree: 32%
+source-wordcount: '636'
+ht-degree: 31%
 ---
 # Módulo [!UICONTROL Iterator]
 
@@ -57,6 +57,8 @@ Para obtener más información sobre el contenido de esta tabla, consulte [Requi
 El módulo Iterator general tiene un solo campo, [!UICONTROL Matriz]. Este campo contiene la matriz que se va a convertir o dividir en paquetes independientes.
 
 ![Configurar iterador](assets/set-up-iterator.jpg)
+
+Para obtener información sobre cómo afectan los iteradores y agregadores a la velocidad de los escenarios, vea [Iterador y agregador](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#iterator-and-aggregator) en el artículo Acelerar escenarios.
 
 Otros conectores pueden incluir módulos de iterador específicos de ese iterador. Contienen un campo de módulo de Source, que le permite seleccionar el módulo que genera la matriz que desea repetir.
 
