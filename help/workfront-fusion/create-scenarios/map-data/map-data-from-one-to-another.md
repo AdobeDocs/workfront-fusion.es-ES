@@ -63,7 +63,7 @@ Después de crear una secuencia de módulos vinculando dos o más de ellos, cada
 Para asignar elementos de salida a los campos de entrada de un módulo:
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea asignar datos.
+1. Select especifica el escenario en el que desea asignar datos.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. Haga clic en el módulo que debe procesar la salida del módulo o módulos anteriores.
 1. En el panel Configuración del módulo que aparece, haga clic en un campo en el que desee utilizar el valor de un elemento generado desde un módulo anterior.

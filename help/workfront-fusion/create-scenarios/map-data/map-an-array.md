@@ -66,7 +66,7 @@ Para obtener más información sobre el contenido de esta tabla, consulte [Requi
 ## Asignar una matriz completa
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea asignar una matriz.
+1. Select especifica el escenario en el que desea asignar una matriz.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. En el módulo al que desee asignar la matriz, haga clic en el campo donde desee asignar la matriz. Este es el campo al que está asignada la matriz.
 
