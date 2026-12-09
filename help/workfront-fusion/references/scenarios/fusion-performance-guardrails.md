@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
 workflow-type: tm+mt
-source-wordcount: '1445'
-ht-degree: 72%
+source-wordcount: '1366'
+ht-degree: 76%
 ---
 # Mecanismos de protección de rendimiento Fusion
 
@@ -34,7 +34,7 @@ La automatización del trabajo requiere un procesamiento rápido. Es por ello qu
   >
   > Mientras que el encadenamiento permite que los flujos de trabajo se ejecuten más de 40 minutos, esto debe tratarse como una señal de riesgo de diseño, no como una solución alternativa. Los escenarios principales que abarcan varios escenarios secundarios de larga duración no tienen un límite de tiempo de espera general. Si un escenario secundario se bloquea o encuentra un problema de plataforma, el principal espera indefinidamente sin errores ni recuperación automática.
   >
-  > Si el diseño del escenario requiere el encadenamiento para evitar el límite de 40 minutos, revise la arquitectura antes de implementarla en producción. Consulte [Encadenar varios escenarios](https://experienceleague.adobe.com/es/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios) para obtener instrucciones de diseño.
+  > Si el diseño del escenario requiere el encadenamiento para evitar el límite de 40 minutos, revise la arquitectura antes de implementarla en producción. Consulte [Encadenar varios escenarios](https://experienceleague.adobe.com/en/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios) para obtener instrucciones de diseño.
 * El tamaño máximo de un modelo de escenario es de **5 MB**, pero se recomienda mantener el tamaño de escenario por debajo de **3 MB**.
 
   Los módulos de aplicaciones que crean o actualizan datos con una gran cantidad de campos pueden causar modelos muy grandes.
@@ -44,14 +44,6 @@ La automatización del trabajo requiere un procesamiento rápido. Es por ello qu
 
 * Aunque no hay límite en cuanto al número de módulos en un escenario, los escenarios con más de 150 módulos afectan negativamente al rendimiento del sistema Workfront Fusion. Por este motivo, no se recomienda crear escenarios con más de 150 módulos.
 * Los nombres de escenario no pueden tener más de 120 caracteres.
-
-## Escenarios encadenados
-
-* La funcionalidad de encadenamiento de escenarios se encuentra en Beta y no se recomienda para flujos de trabajo esenciales. Como función de Beta, el comportamiento puede cambiar y es posible que los casos extremos no se gestionen completamente.
-
-  Para integraciones estables, considere la posibilidad de activar un segundo escenario a través de un gancho web mediante un módulo de solicitud HTTP. Este patrón utiliza primitivas totalmente compatibles y proporciona a cada escenario un control de ejecución independiente.
-
-  Si decide utilizar escenarios encadenados, revise las directrices de diseño y las restricciones del artículo [Encadenar varios escenarios juntos](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
 
 ## Operaciones
 
