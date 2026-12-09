@@ -11,20 +11,12 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
+source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
 workflow-type: tm+mt
-source-wordcount: '930'
-ht-degree: 10%
+source-wordcount: '858'
+ht-degree: 11%
 ---
 # Módulos de cadena
-
->[!IMPORTANT]
->
->Esta función se encuentra en Beta y no se recomienda para flujos de trabajo de producción esenciales. Como función de Beta, el comportamiento puede cambiar y es posible que los casos extremos no se gestionen completamente.
->
->Para integraciones estables, considere la posibilidad de activar un segundo escenario a través de un gancho web utilizando un módulo de solicitud HTTP: este patrón utiliza primitivas totalmente compatibles y proporciona a cada escenario un control de ejecución independiente.
->
->Si decide usar escenarios encadenados, revise [Encadenar varios escenarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) para obtener instrucciones de diseño.
 
 Con los módulos Cadena, puede conectar un escenario a otro.
 
