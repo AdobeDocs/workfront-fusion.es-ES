@@ -164,9 +164,9 @@ Este módulo de acción envía una instrucción en inglés sin formato al servid
    <td><p>De forma predeterminada, este módulo procesa la solicitud mediante el servicio de IA propio de Adobe y no es necesario seleccionar una clave.</p><p>Para usar tu propio proveedor de IA en su lugar, selecciona una clave LLM existente o crea una nueva haciendo clic en <b>Agregar</b> e introduciendo la siguiente información:</p>
     <ul>
      <li><b>Nombre de clave</b>: escriba un nombre para la nueva clave.</li>
-     <li><b>LLM</b>: seleccione el modelo de idioma grande con el que está asociada esta clave. Los proveedores admitidos son OpenAI, Anthropic Claude y Amazon Bedrock.</li>
+     <li><b>LLM</b>: Select es el modelo de lenguaje grande con el que está asociada esta clave. Los proveedores admitidos son OpenAI, Anthropic Claude y Amazon Bedrock.</li>
      <li><b>Clave</b>: escriba o asigne la clave de API para el proveedor seleccionado.</li>
-     <li><b>Modelo</b>: seleccione el modelo LLM que utilizará la clave.</li>
+     <li><b>Modelo</b>: Select el modelo LLM que usará la clave.</li>
      <li><b>Otros campos</b>: escriba valores para cualquier otro campo que requiera su LLM.</li>
     </ul>
    </td>
@@ -243,6 +243,6 @@ Puede utilizar indicadores como los siguientes:
 ## Reference links used while compiling this
 
 * Adobe Marketo Engage MCP server (developer documentation):
-  https://experienceleague.adobe.com/es/docs/marketo-developer/marketo/mcp-server
+  https://experienceleague.adobe.com/en/docs/marketo-developer/marketo/mcp-server
 
   -->

@@ -4,7 +4,7 @@ description: El módulo de petición HTTP > Make a JWT de Adobe Workfront Fusion
 author: Becky
 feature: Workfront Fusion
 exl-id: 2f8c0b0d-085a-4b49-b350-4fd4cca1d0a7
-TQID: 'https://experienceleague.adobe.com/es'
+TQID: 'https://experienceleague.adobe.com/'
 product_v2:
   - id: c4a86a5d-6562-4fc6-aa00-bfa25833aed9
     internal-label: Workfront
@@ -94,7 +94,7 @@ El módulo requiere una conexión JWT. La conexión almacena el material de firm
      <tr>
       <td role="rowheader"><p>Algoritmo</p></td>
       <td>
-       <p>Seleccione el algoritmo de firma para la conexión.</p>
+       <p>Select utiliza el algoritmo de firma para la conexión.</p>
        <ul>
         <li><code>HS256</code></li>
         <li><code>HS384</code></li>
@@ -140,7 +140,7 @@ Al configurar el módulo [!UICONTROL HTTP] > [!UICONTROL Realizar una solicitud 
  <tbody>
   <tr>
    <td role="rowheader"><p>[!UICONTROL Connection]</p></td>
-   <td><p>Seleccione una conexión JWT existente o cree una nueva.</p></td>
+   <td><p>Select una conexión JWT existente o cree una nueva.</p></td>
   </tr>
   <tr>
    <td role="rowheader"><p>[!UICONTROL URL]</p></td>
