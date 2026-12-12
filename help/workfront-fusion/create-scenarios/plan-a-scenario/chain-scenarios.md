@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
+source-git-commit: d42b8322e18353d4e0e8313b112880e36e29ab1b
 workflow-type: tm+mt
-source-wordcount: '1701'
+source-wordcount: '1652'
 ht-degree: 9%
 ---
 # Encadenar varios escenarios juntos
@@ -115,10 +115,6 @@ Al encadenar escenarios, siga estas prácticas para evitar la recursión:
 ### Utilice la gestión de errores para garantizar una respuesta
 
 Dado que el escenario principal está esperando una respuesta del escenario secundario antes de poder continuar, debe asegurarse de que el escenario secundario esté creado para proporcionar una respuesta aunque encuentre un error.
-
-### No utilice la configuración &quot;Comprometer último Déclencheur (CTL)&quot;
-
-No se recomienda utilizar la configuración de escenario &quot;Confirmar último Déclencheur (CTL)&quot; con escenarios encadenados. Si necesita volver a intentar el comportamiento en un escenario que utiliza el encadenamiento, impleméntelo explícitamente utilizando una ruta de control de errores con un recuento máximo de reintentos definido.
 
 ### Limitar profundidad de anidación
 

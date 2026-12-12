@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
+source-git-commit: d42b8322e18353d4e0e8313b112880e36e29ab1b
 workflow-type: tm+mt
-source-wordcount: '858'
+source-wordcount: '823'
 ht-degree: 11%
 ---
 # Módulos de cadena
@@ -89,8 +89,6 @@ Este módulo se encuentra en el escenario principal. Los campos reflejan la estr
 >[!IMPORTANT]
 >
 > Revise lo siguiente antes de configurar este módulo en un escenario de producción:
->
-> * **No habilitar el déclencheur de confirmación el último** en este escenario cuando Fire and Olvidar esté deshabilitado. El último déclencheur de confirmación volverá a intentar el escenario cuando suspenda la espera de una respuesta secundaria, lo que crea un bucle de reintento ilimitado.
 > * **Tenga cuidado al colocar este módulo dentro de un iterador.** La distribución de un escenario secundario para cada elemento en un iterador grande crea una carga de plataforma significativa. Considere la posibilidad de integrar la lógica del escenario secundario o precalcular búsquedas compartidas fuera del iterador.
 > * **Despedir y olvidar** significa que el padre no tiene visibilidad sobre si el hijo se ejecutó o tuvo éxito. Utilícelo únicamente cuando los errores secundarios se supervisen de forma independiente.
 >
