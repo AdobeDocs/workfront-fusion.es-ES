@@ -16,10 +16,10 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: cb90aa39325068566e17bbb102969a537e527dc2
+source-git-commit: 76135cf3f4591ad9462c59ba780abd5fd492f8cf
 workflow-type: tm+mt
-source-wordcount: '4353'
-ht-degree: 15%
+source-wordcount: '4415'
+ht-degree: 14%
 ---
 # Módulos de Veeva Vault
 
@@ -75,7 +75,7 @@ Para utilizar los módulos Veeva Vault, debe tener una cuenta Veeva Vault.
 
 Puede crear una conexión a su cuenta de Veeva Vault directamente desde un módulo de Veeva Vault.
 
-Al crear una conexión, puede seleccionar si desea utilizar una contraseña o la autenticación OAuth2.
+Al crear una conexión, puede seleccionar si desea utilizar una contraseña o la autenticación OAuth2. Existen dos tipos de conexión OAuth2. Una utiliza el tipo de concesión de credenciales de cliente y la otra utiliza el tipo de concesión de código de autorización.
 
 ### Conectarse a Veeva Vault usando un nombre de usuario y una contraseña
 
@@ -114,8 +114,15 @@ Al crear una conexión, puede seleccionar si desea utilizar una contraseña o la
 
 ### Conectarse a Veeva Vault mediante la autenticación OAuth2
 
+Hay dos tipos de conexión OAuth2 para Veeva Vault. Select el tipo de conexión que coincide con sus requisitos de autenticación:
+
+* `Veeva Oauth 2`: utiliza el tipo de concesión de credenciales de cliente.
+* `Veeva Oauth 2 (authorization code)`: utiliza el tipo de concesión Código de autorización.
+
+Los campos son los mismos para ambos tipos de conexión.
+
 1. En cualquier módulo de Veeva Vault, haga clic en **Agregar** junto al campo Conexión.
-1. En el campo **Tipo de conexión**, seleccione `Veeva Oauth 2`.
+1. En el campo **Tipo de conexión**, seleccione `Veeva Oauth 2` o `Veeva Oauth 2 (authorization code)`.
 1. Cumplimente los campos siguientes.
 
    <table style="table-layout:auto"> 
@@ -128,7 +135,7 @@ Al crear una conexión, puede seleccionar si desea utilizar una contraseña o la
       </tr> 
       <tr> 
        <td role="rowheader">Proveedor del servidor de autorización</td> 
-       <td> <p>Seleccione el proveedor que desee utilizar para esta autenticación.</p> 
+       <td> <p>Select es el proveedor que desea utilizar para esta autenticación.</p> 
        <p><b>NOTA:</b> Veeva Vault usa las credenciales del cliente de Azure AD cuando Azure está seleccionado como el proveedor del servidor de autorización.</p>
        </td> 
       </tr> 
@@ -234,11 +241,11 @@ Este módulo crea un solo documento, enlace o plantilla.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea crear un documento, un enlace o una plantilla.</p> </td> 
+   <td> <p>Select indica si desea crear un documento, un enlace o una plantilla.</p> </td> 
   </tr> 
   <tr> 
-   <td role="rowheader">  <p>Seleccionar campos</p> </td> 
-   <td> <p>Seleccione los campos para los que desea introducir datos y, a continuación, introduzca los datos en esos campos.</td> 
+   <td role="rowheader">  <p>Campos de Select</p> </td> 
+   <td> <p>Select especifica los campos para los que desea introducir datos y, a continuación, introduzca los datos en esos campos.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -261,7 +268,7 @@ Este módulo de acción crea una relación entre dos documentos
   </tr> 
   <tr> 
    <td role="rowheader"><p>Versión</p> </td> 
-   <td> <p>Seleccione o asigne el ID de la versión para la que desea crear una relación.</td> 
+   <td> <p>Select o asigne el ID de la versión para la que desea crear una relación.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Identificador de documento de destino</p> </td> 
@@ -309,7 +316,7 @@ Este módulo de acción le permite crear hasta 500 anotaciones.
  <tbody> 
   <tr> 
    <td role="rowheader">Tipo de anotación </td> 
-   <td> <p>Seleccione el tipo de anotación que desea crear.</p> </td> 
+   <td> <p>Select es el tipo de anotación que desea crear.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
@@ -344,8 +351,8 @@ Este módulo de acción le permite crear hasta 500 anotaciones.
    <td> <p>Una referencia permite que la anotación haga referencia a un origen externo. Para cada referencia que desee agregar a la anotación, haga clic en <b>Agregar elemento</b> e introduzca el tipo, el identificador de versión del documento y una anotación de la referencia.</p> </td> 
   </tr> 
   <tr> 
-   <td role="rowheader"> <p>Seleccionar campos</p> </td> 
-   <td> <p>Seleccione los campos para los que desea proporcionar valores e introduzca los valores en cada campo. Los campos disponibles dependen del tipo de anotación.</p> </td> 
+   <td role="rowheader"> <p>Campos de Select</p> </td> 
+   <td> <p>Select especifica los campos para los que desea proporcionar valores y, a continuación, introduzca los valores en cada campo. Los campos disponibles dependen del tipo de anotación.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -365,7 +372,7 @@ Este módulo crea varios documentos o plantillas utilizando un archivo CSV.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea crear plantillas o documentos.</p> </td> 
+   <td> <p>Select si desea crear plantillas o documentos.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Datos de archivo</p> </td> 
@@ -388,7 +395,7 @@ Este módulo de acción configura varias relaciones de documento.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo de entrada</p> </td> 
-   <td> <p>Seleccione el tipo de entrada que proporciona para crear estas relaciones.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
+   <td> <p>Select especifica el tipo de entrada que proporciona para crear estas relaciones.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Datos de archivo</p> </td> 
@@ -452,11 +459,11 @@ Este módulo elimina un solo documento, enlace o plantilla.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea eliminar un documento, un enlace o una plantilla.</p> </td> 
+   <td> <p>Select indica si desea eliminar un documento, un enlace o una plantilla.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>ID de documento/ID de cuaderno/nombre de plantilla</p> </td> 
-   <td> <p>Seleccione el elemento que desea eliminar.</td> 
+   <td> <p>Select el elemento que desea eliminar.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -479,7 +486,7 @@ Este módulo de acción elimina una relación de un documento
   </tr> 
   <tr> 
    <td role="rowheader"><p>Versión</p> </td> 
-   <td> <p>Seleccione o asigne el ID de la versión para la que desea eliminar una relación.</td> 
+   <td> <p>Select o asigne el ID de la versión para la que desea eliminar una relación.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>ID de relación</p> </td> 
@@ -529,7 +536,7 @@ Este módulo de acción elimina las relaciones de varios documentos
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo de entrada</p> </td> 
-   <td> <p>Seleccione el tipo de entrada que va a proporcionar para eliminar estas relaciones.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
+   <td> <p>Select especifica el tipo de entrada que proporciona para eliminar estas relaciones.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Datos de archivo</p> </td> 
@@ -556,11 +563,11 @@ Este módulo descarga un documento, una versión de documento o una plantilla de
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea descargar un documento o una plantilla.</p> </td> 
+   <td> <p>Select si desea descargar un documento o una plantilla.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo de descarga</p> </td> 
-   <td> <p>Seleccione si desea descargar un documento o una versión de documento.</p> </td> 
+   <td> <p>Select si desea descargar un documento o una versión de documento.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>ID de documento/nombre de plantilla</p> </td> 
@@ -591,7 +598,7 @@ Este módulo exporta los documentos especificados, incluidos los orígenes, las 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea eliminar un documento, un enlace o una plantilla.</p> </td> 
+   <td> <p>Select indica si desea eliminar un documento, un enlace o una plantilla.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Fuente</p> </td> 
@@ -626,11 +633,11 @@ Este módulo recupera los metadatos de un solo documento, enlace o plantilla.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea recuperar los datos de un documento, un enlace o una plantilla.</p> </td> 
+   <td> <p>Select indica si desea recuperar datos de un documento, un enlace o una plantilla.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>ID de documento/ID de cuaderno/nombre de plantilla</p> </td> 
-   <td> <p>Seleccione los campos para los que desea recuperar datos.</td> 
+   <td> <p>Select muestra los campos para los que desea recuperar datos.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -649,11 +656,11 @@ Este módulo recupera anotaciones de una versión específica del documento. Pue
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Identificador del documento</p> </td> 
-   <td> <p>Seleccione o asigne el documento para el que desea recuperar anotaciones. </p> </td> 
+   <td> <p>Select o asigne el documento para el que desea recuperar anotaciones. </p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Versión</p> </td> 
-   <td> <p>Seleccione o asigne el ID de la versión para la que desea recuperar anotaciones.</td> 
+   <td> <p>Select o asigne el ID de la versión para la que desea recuperar anotaciones.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Número máximo de anotaciones devueltas</td> 
@@ -676,11 +683,11 @@ Este módulo recupera todas las relaciones de un documento.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Identificador del documento</p> </td> 
-   <td> <p>Seleccione o asigne el documento para el que desea recuperar relaciones. </p> </td> 
+   <td> <p>Select o asigne el documento para el que desea recuperar relaciones. </p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Versión</p> </td> 
-   <td> <p>Seleccione o asigne el ID de la versión para la que desea recuperar las relaciones.</td> 
+   <td> <p>Select o asigne el ID de la versión para la que desea recuperar las relaciones.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Número máximo de relaciones devueltas</td> 
@@ -703,19 +710,19 @@ Este módulo inicia acciones en documentos y carpetas, como enviar un documento 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea realizar una acción en un documento o en un enlace.</p> </td> 
+   <td> <p>Select indica si desea realizar una acción en un documento o en un enlace.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Documento / Cuaderno</p> </td> 
-   <td> <p>Seleccione el documento o el enlace en el que desea realizar la acción.</td> 
+   <td> <p>Select el documento o el enlace en el que desea realizar la acción.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Versión del documento/ Versión del cuaderno</p> </td> 
-   <td> <p>Seleccione el documento o el enlace en el que desea realizar la acción.</td> 
+   <td> <p>Select el documento o el enlace en el que desea realizar la acción.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Acción</p> </td> 
-   <td> <p>Seleccione la acción que se va a realizar en el documento o en el enlace.</td> 
+   <td> <p>Select la acción que se va a realizar en el documento o en el enlace.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -734,7 +741,7 @@ Este módulo enumera todos los documentos del tipo seleccionado.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea enumerar documentos, carpetas o plantillas.</p> </td> 
+   <td> <p>Select si desea enumerar documentos, carpetas o plantillas.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Número máximo de resultados devueltos</td> 
@@ -795,7 +802,7 @@ Este módulo actualiza varios documentos o plantillas mediante un archivo CSV.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea crear plantillas o documentos</p> </td> 
+   <td> <p>Select si desea crear plantillas o documentos</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Datos de archivo</p> </td> 
@@ -818,7 +825,7 @@ Este módulo actualiza un solo documento, enlace o plantilla.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea crear un documento, versión de documento, enlace o plantilla.</p> </td> 
+   <td> <p>Select si desea crear un documento, una versión de documento, un enlace o una plantilla.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID/nombre</p> </td> 
@@ -829,8 +836,8 @@ Este módulo actualiza un solo documento, enlace o plantilla.
    <td> <p>Introduzca o asigne el ID o el nombre del objeto que desea actualizar.</p> </td> 
   </tr> 
    <tr> 
-   <td role="rowheader">  <p>Seleccionar campos</p> </td> 
-   <td> <p>Seleccione los campos para los que desea introducir datos y, a continuación, introduzca los datos en esos campos.</td> 
+   <td role="rowheader">  <p>Campos de Select</p> </td> 
+   <td> <p>Select especifica los campos para los que desea introducir datos y, a continuación, introduzca los datos en esos campos.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -857,7 +864,7 @@ Este módulo crea, copia o copia profunda un único registro de objeto.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea crear o copiar un registro, o si desea copiar un registro en profundidad.</p> </td> 
+   <td> <p>Select especifica si se debe crear o copiar un registro, o si se debe copiar un registro en profundidad.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Modo de migración</td> 
@@ -896,15 +903,15 @@ Este módulo elimina o elimina en cascada un único registro de objeto. Al elimi
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea eliminar un registro o eliminarlo en cascada.</p> </td> 
+   <td> <p>Select indica si se elimina un registro o si se elimina en cascada un registro.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Nombre de objeto</td> 
-   <td>Seleccione el objeto que desea eliminar.</td> 
+   <td>Select el objeto que desea eliminar.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID de registro</td> 
-   <td>Seleccione el ID del registro que desea eliminar.</td> 
+   <td>Select devuelve el identificador del registro que desea eliminar.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID externo</td> 
@@ -927,11 +934,11 @@ Este módulo recupera metadatos configurados en un registro de objeto específic
   </tr> 
   <tr> 
    <td role="rowheader">Nombre de objeto</td> 
-   <td>Seleccione el objeto para el que desea recuperar metadatos.</td> 
+   <td>Select el objeto para el que desea recuperar los metadatos.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID de registro</td> 
-   <td>Seleccione el ID del registro cuyos metadatos desea recuperar.</td> 
+   <td>Select devuelve el ID del registro para el que desea recuperar los metadatos.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -950,7 +957,7 @@ Este módulo recupera todos los objetos Vault en el Vault autenticado.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Recuperación de etiquetas localizadas</p> </td> 
-   <td> <p>Seleccione Yes para recuperar cadenas localizadas (traducidas) para los campos de objeto label y label_plural.</p> </td> 
+   <td> <p>Select Sí para recuperar cadenas localizadas (traducidas) para los campos de objeto label y label_plural.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Número máximo de resultados devueltos</td> 
@@ -975,7 +982,7 @@ Este módulo crea, copia o copia profunda un único registro de objeto.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea crear o copiar un registro, o si desea copiar un registro en profundidad.</p> </td> 
+   <td> <p>Select especifica si se debe crear o copiar un registro, o si se debe copiar un registro en profundidad.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Modo de migración</td> 
@@ -991,7 +998,7 @@ Este módulo crea, copia o copia profunda un único registro de objeto.
   </tr> 
   <tr> 
    <td role="rowheader">ID de registro</td> 
-   <td>Seleccione el ID del registro que desea actualizar.</td> 
+   <td>Select devuelve el ID del registro que se va a actualizar.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Estado</td> 
@@ -1089,7 +1096,7 @@ Este módulo crea un trabajo de carga y carga un conjunto de archivos de datos.
   </tr> 
   <tr> 
    <td role="rowheader">Sin déclencheur</td> 
-   <td>Seleccione Sí para omitir los déclencheur de registro o documento.</td> 
+   <td>Select Sí para omitir déclencheur de registro o documento.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -1116,7 +1123,7 @@ Este módulo de acción recupera un registro de los resultados del trabajo del c
   </tr> 
   <tr> 
    <td role="rowheader">Tipo</td> 
-   <td> <p>Seleccione si desea recuperar trabajos correctos o fallidos.</p> </td> 
+   <td> <p>Select indica si desea recuperar los trabajos correctos o fallidos.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -1137,7 +1144,7 @@ Este módulo devuelve una lista de archivos y carpetas para la ruta de acceso es
   </tr> 
   <tr> 
    <td role="rowheader">Elija su directorio de inicio</td> 
-   <td>Seleccione el directorio principal desde el que desea enumerar los elementos.</td> 
+   <td>Select el directorio principal desde el que desea enumerar los elementos.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Pedido</td> 
@@ -1145,7 +1152,7 @@ Este módulo devuelve una lista de archivos y carpetas para la ruta de acceso es
   </tr> 
   <tr> 
    <td role="rowheader">Sin déclencheur</td> 
-   <td>Seleccione Sí para omitir los déclencheur de registro o documento.</td> 
+   <td>Select Sí para omitir déclencheur de registro o documento.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -1187,7 +1194,7 @@ Este módulo de acción realiza una llamada personalizada a la API de Veeva Vaul
   </tr> 
   <tr> 
    <td role="rowheader">Tipo de cuerpo</td> 
-   <td> <p>Seleccione el tipo de cuerpo que desea enviar con la solicitud:</p>
+   <td> <p>Select el tipo de cuerpo que desea enviar con la solicitud:</p>
      <ul>
        <li><code>urlencoded</code></li>
        <li><code>multipart_form_data</code></li>
@@ -1260,7 +1267,7 @@ Este módulo realiza una consulta utilizando el lenguaje de consulta Vault (VQL)
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo</p> </td> 
-   <td> <p>Seleccione si desea crear plantillas o documentos</p> </td> 
+   <td> <p>Select si desea crear plantillas o documentos</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Datos de archivo</p> </td> 
@@ -1283,7 +1290,7 @@ Este módulo devuelve datos de las pistas de auditoría
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Tipo de auditoría</p> </td> 
-   <td> <p>Seleccione el tipo de auditoría para el que desea recuperar datos.</p> </td> 
+   <td> <p>Select es el tipo de auditoría para el que desea recuperar datos.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Fecha de inicio</p> </td> 
@@ -1295,7 +1302,7 @@ Este módulo devuelve datos de las pistas de auditoría
   </tr> 
   <tr> 
    <td role="rowheader"> <p>URL de resultado </p> </td> 
-   <td> <p>Seleccione CSV si desea obtener la URL para descargar un CSV con el resultado.</p> </td> 
+   <td> <p>CSV de Select si desea obtener la dirección URL para descargar un CSV con el resultado.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Número máximo de resultados devueltos</td> 
