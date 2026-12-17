@@ -3,9 +3,9 @@ user-guide-title: Documentación de Adobe Workfront Fusion
 breadcrumb-title: Adobe Workfront Fusion
 user-guide-description: Utilice los documentos, tutoriales y recursos adicionales para obtener información sobre cómo implementar y utilizar Adobe Workfront de forma eficaz en su organización.
 nudge: true
-source-git-commit: b019326033b723009e641739eeecbab4ce70df57
+source-git-commit: 6baa067b8dd78044868c6fbb6a93365fb47cec84
 workflow-type: tm+mt
-source-wordcount: '2880'
+source-wordcount: '2897'
 ht-degree: 45%
 ---
 
@@ -15,6 +15,7 @@ ht-degree: 45%
 * Actividad de la versión de Fusion {#fusion-release-activity}
   * [Actividad en la versión de Adobe Workfront Fusion](/help/workfront-fusion/fusion-product-releases/fusion-release-activity.md)
   * Versiones de Fusion: 2026 {#fusion-releases-2026}
+    * [Actividad de la versión de Workfront Fusion: Semana del 14 de diciembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-12-14.md)
     * [Actividad de la versión de Workfront Fusion: Semana del 7 de diciembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-12-7.md)
     * [Actividad de la versión de Workfront Fusion: Semana del 30 de noviembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-30.md)
     * [Actividad de la versión de Workfront Fusion: Semana del 23 de noviembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-23.md)
@@ -417,6 +418,7 @@ ht-degree: 45%
     * Conectores de Adobe {#adobe-connectors}
       * [Módulo App Builder de Adobe](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-app-builder.md)
       * [Módulos de Adobe Acrobat Sign](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-sign-modules.md)
+      * [Analizador en módulos de Acrobat](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/analyzer-in-acrobat-modules.md)
       * [Módulo de Adobe Authenticator](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-authenticator-modules.md)
       * [Módulos de Adobe Campaign](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-campaign-classic-connector.md)
       * [Módulos de Adobe Content Tagger](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/content-tagging-modules.md)
@@ -469,6 +471,7 @@ ht-degree: 45%
       * [Módulos de correo electrónico](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/email-modules.md)
       * [Módulos de Figma](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/figma-modules.md)
       * [Módulos de GitHub](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/github.md)
+      * [Módulos del agente de copiloto de GitHub](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/github-copilot-agent-modules.md)
       * [Módulos de GitLab](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/gitlab-modules.md)
       * [Módulos de Gmail](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/gmail-modules.md)
       * [Módulos de Google Calendar](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/google-calendar-modules.md)
