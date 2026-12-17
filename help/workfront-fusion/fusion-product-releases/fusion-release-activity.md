@@ -23,9 +23,9 @@ feature_v2:
 subfeature_v2:
   - id: a29813d3-f0cc-4b60-9396-13b558370803
     internal-label: Product announcements
-source-git-commit: d8a4d29bc8884fe565350cd270f87744e6764ecb
+source-git-commit: 3e8e8c5cc9f8459cabcd997245b5f2162baf8b98
 workflow-type: tm+mt
-source-wordcount: '1712'
+source-wordcount: '1721'
 ht-degree: 79%
 ---
 # Información general sobre la actividad de las versiones de Adobe Workfront Fusion
@@ -36,6 +36,7 @@ Adobe Workfront Fusion conecta sus aplicaciones y servicios web sin problemas pa
 
 ### Diciembre de 2026
 
+* [Actividad de la versión de Workfront Fusion: Semana del 14 de diciembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-12-14.md)
 * [Actividad de la versión de Workfront Fusion: Semana del 7 de diciembre de 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-12-7.md)
 
 ### Noviembre de 2026
