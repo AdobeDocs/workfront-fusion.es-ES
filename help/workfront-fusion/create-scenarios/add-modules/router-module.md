@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: cc160f0e8c2465b4f102b6d1755088335b2a9fe5
+source-git-commit: 4b14a6cb125a94f7ba571202caf3004cd28b32f0
 workflow-type: tm+mt
-source-wordcount: '1869'
+source-wordcount: '1882'
 ht-degree: 10%
 ---
 # Añadir un módulo de enrutador y configurar rutas
@@ -65,7 +65,7 @@ Debe agregar un módulo Enrutador antes de configurar las rutas.
 ### Agregar un módulo Enrutador a un escenario en la nueva experiencia (recomendado)
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea agregar un enrutador.
+1. Select especifica el escenario en el que desea agregar un enrutador.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. Pase el ratón sobre el borde derecho del módulo después del cual quiera agregar el enrutador y luego haga clic en **[!UICONTROL Agregar otro módulo]** cuando aparezca. En la lista que se abre, seleccione la categoría **[!UICONTROL Built-in]** y, a continuación, seleccione **[!UICONTROL Flow Control]** > **[!UICONTROL Router]**.
 
@@ -99,7 +99,7 @@ Debe agregar un módulo Enrutador antes de configurar las rutas.
 ### Agregar un módulo Enrutador a un escenario en la experiencia clásica
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea agregar un enrutador.
+1. Select especifica el escenario en el que desea agregar un enrutador.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. En el editor de escenarios, haga clic en el controlador derecho del módulo después del cual desea agregar el enrutador y, a continuación, seleccione **[!UICONTROL Control de flujo]** > **Enrutador** en la lista de módulos que se muestra.
 
@@ -148,7 +148,7 @@ Los enrutadores con filtros muestran el icono de filtro ![Icono de filtro](asset
 ### Añadir un filtro a una ruta en la nueva experiencia (recomendado)
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea agregar un filtro.
+1. Select especifica el escenario en el que desea agregar un filtro.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. Haga clic con el botón izquierdo en la ruta en la que desee establecer un filtro. Es la ruta entre el módulo de enrutador y el primer módulo de la ruta.
 
@@ -169,10 +169,10 @@ Los enrutadores con filtros muestran el icono de filtro ![Icono de filtro](asset
 ### Añadir un filtro a una ruta en la experiencia clásica
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea agregar un filtro.
+1. Select especifica el escenario en el que desea agregar un filtro.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. Haga clic en el icono de llave inglesa ![Wrench](assets/wrench-icon.png) en la ruta donde desee establecer un filtro. Es la ruta entre el módulo de enrutador y el primer módulo de la ruta.
-1. Seleccione **Configurar un filtro.**
+1. Select **Configurar un filtro.**
 1. En el campo de etiqueta del panel que se muestra, agregue una etiqueta. Esta etiqueta se muestra en el escenario.
 1. Configure las condiciones de filtro.
 
@@ -197,7 +197,7 @@ Puede habilitar una ruta de reserva en el panel de filtros.
 ### Configurar una ruta de reserva en la nueva experiencia (recomendado)
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea agregar una ruta de reserva.
+1. Select especifica el escenario en el que desea agregar una ruta de reserva.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. Haga clic con el botón izquierdo en la ruta en la que desee establecer un filtro. Es la ruta entre el módulo de enrutador y el primer módulo de la ruta.
 
@@ -215,10 +215,10 @@ La etiqueta de la ruta de reserva muestra **Reserva** en verde.
 ### Configuración de una ruta de reserva en la experiencia clásica
 
 1. Haga clic en la ficha **[!UICONTROL Escenarios]** en el panel izquierdo.
-1. Seleccione el escenario en el que desea agregar una ruta de reserva.
+1. Select especifica el escenario en el que desea agregar una ruta de reserva.
 1. Haga clic en cualquier lugar del escenario para introducir el Editor de escenarios.
 1. Haga clic en el icono de llave inglesa ![Wrench](assets/wrench-icon.png) en la ruta donde desee establecer un filtro. Es la ruta entre el módulo de enrutador y el primer módulo de la ruta.
-1. Seleccione **Configurar un filtro.**
+1. Select **Configurar un filtro.**
 1. En el campo de etiqueta del panel que se muestra, agregue una etiqueta. Esta etiqueta se muestra en el escenario.
 1. Active la casilla de verificación Ruta de reserva.
 
@@ -247,7 +247,7 @@ El enrutador plegado muestra cuántas rutas y módulos están ocultos, incluida 
 
 Al plegar un enrutador no se elimina ni se deshabilita nada. El historial de búsqueda, validación, seguimiento activo y ejecución expande automáticamente un enrutador plegado cuando necesita mostrar un módulo que está dentro de él.
 
-El estado plegado se guarda con el escenario y funciona con las opciones Deshacer y Rehacer. Cuando se revisa la ejecución de un escenario, siempre se muestra el escenario completo.
+El estado plegado se guarda únicamente para usted, de modo que no cambia el escenario de otros usuarios. Para obtener más información, vea [Su propio diseño de un escenario](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md#your-own-layout-of-a-scenario).<!-- BECKY CHECK ME: The previous text said the folded state is saved with the scenario and works with undo and redo. The new handoff says folding is now saved only for the user and undo/redo do not apply to layout changes. Confirm the undo/redo part for folding. --> Cuando se revisa la ejecución de un escenario, siempre se muestra el escenario completo.
 
 ## Ejemplo: caso de uso `if/else`
 

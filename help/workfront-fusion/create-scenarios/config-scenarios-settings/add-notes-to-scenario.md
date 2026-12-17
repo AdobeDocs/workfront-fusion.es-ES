@@ -12,10 +12,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 4b14a6cb125a94f7ba571202caf3004cd28b32f0
 workflow-type: tm+mt
-source-wordcount: '256'
-ht-degree: 44%
+source-wordcount: '485'
+ht-degree: 24%
 ---
 # Añadir notas a un escenario
 
@@ -52,6 +52,11 @@ Para obtener más información sobre el contenido de esta tabla, consulte [Requi
 
 ## Adición de notas
 
+* [Añadir una nota a un módulo](#add-a-note-to-a-module)
+* [Agregue una nota en cualquier lugar del lienzo de la nueva experiencia](#add-a-note-anywhere-on-the-canvas-in-the-new-experience)
+
+### Añadir una nota a un módulo
+
 1. Haga clic con el botón secundario en un módulo de Workfront y luego haga clic en **[!UICONTROL Agregar una nota]**.
 1. En la nota que aparece, haga clic en el icono Editar ![Editar icono](assets/edit-note.png).
 1. Escriba el texto de la nota.
@@ -65,3 +70,23 @@ Para obtener más información sobre el contenido de esta tabla, consulte [Requi
    Cuando las notas están abiertas, aparece un círculo alrededor del icono Notas.
 
    ![Icono de notas con círculo](assets/notes-icon-with-circle.png)
+
+### Agregue una nota en cualquier lugar del lienzo de la nueva experiencia
+
+En el nuevo Scenario Designer, también puede añadir una nota a un punto vacío del lienzo.
+
+Para obtener más información sobre el nuevo Scenario Designer, consulte [Usar el editor de escenarios en la nueva experiencia](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md#use-the-scenario-editor-in-the-new-experience-recommended) en el artículo Editor de escenarios.
+
+1. Haga clic en **[!UICONTROL Escenarios]** en el panel izquierdo.
+1. Busque el escenario que desee y haga clic en el nombre.
+1. Haga clic en cualquier lugar del escenario para ingresar al editor de escenarios.
+1. Haga clic con el botón secundario en un lugar vacío del lienzo y, a continuación, haga clic en **[!UICONTROL Agregar una nota]**.
+1. En la nota que aparece, haga clic en el icono Editar.
+1. Escriba el texto de la nota y haga clic fuera de ella. La nota se guarda automáticamente.
+1. (Opcional) Para mover la nota, arrástrela a una nueva ubicación.
+1. (Opcional) Para cambiar la nota, haga clic en el icono Editar y, a continuación, cambie el texto.
+1. (Opcional) Para quitar la nota, haga clic en la X de la nota.
+
+Las notas forman parte del escenario, por lo que todos los que lo abren lo ven. Para mostrar u ocultar todas las notas, haga clic en el botón **[!UICONTROL Notas]** de la barra de herramientas. Puede seguir añadiendo una nota a un módulo haciendo clic con el botón derecho en el módulo.
+
+La experiencia clásica conserva las notas que se añaden al lienzo, pero no las muestra.
